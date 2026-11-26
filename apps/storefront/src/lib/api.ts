@@ -1,4 +1,16 @@
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const CONFIGURED = process.env.NEXT_PUBLIC_API_URL;
+
+/**
+ * In development the API is assumed to be on its usual port. In production it
+ * has to be stated, because a deploy without a backend — the storefront alone
+ * on a static host, say — should say so rather than quietly post to a machine
+ * that is not there.
+ */
+const BASE =
+  CONFIGURED ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:4000");
+
+/** False when this build has no API behind it; the UI offers email instead. */
+export const apiReady = BASE.length > 0;
 
 export type ApiFailure = {
   code: string;

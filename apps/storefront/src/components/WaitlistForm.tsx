@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { waitlistSignupInput, type WaitlistSignupResult } from "@protatva/contracts";
-import { ApiError, post } from "@/lib/api";
+import { apiReady, ApiError, post } from "@/lib/api";
+import { BRAND } from "@/lib/brand";
 
 /**
  * One field, one tap. It takes a mobile number or an email address and works
@@ -45,6 +46,36 @@ export function WaitlistForm({ tone = "light" }: { tone?: "light" | "dark" }) {
   }
 
   const dark = tone === "dark";
+
+  // No backend behind this build. A dead button is worse than no button, so
+  // the page offers the thing that does work.
+  if (!apiReady) {
+    return (
+      <div>
+        <a
+          href={"mailto:" + BRAND.email + "?subject=Keep%20me%20posted"}
+          className={
+            "inline-block rounded-full px-6 py-3 text-sm font-semibold transition " +
+            (dark ? "bg-amber text-bark hover:bg-paper" : "bg-bark text-paper hover:bg-moss")
+          }
+        >
+          Email us to be told first
+        </a>
+        <p className={"mt-3 text-sm " + (dark ? "text-paper/55" : "text-stone")}>
+          Or WhatsApp{" "}
+          <a
+            href={BRAND.whatsappHref}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="underline underline-offset-4"
+          >
+            {BRAND.phone}
+          </a>
+          . The sign-up form arrives with the shop.
+        </p>
+      </div>
+    );
+  }
 
   if (done) {
     return (
