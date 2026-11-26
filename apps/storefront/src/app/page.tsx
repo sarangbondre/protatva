@@ -38,6 +38,25 @@ const PRODUCTS = [
   },
 ];
 
+const PATHWAYS = [
+  {
+    title: "Joint comfort and stiffness relief",
+    actives: "Turmeric and shallaki, the pair that does the work on inflammation.",
+  },
+  {
+    title: "Stress calm",
+    actives: "Ashwagandha KSM-66 — the studied extract, at a dose worth studying.",
+  },
+  {
+    title: "Restful sleep",
+    actives: "Saffron, nutmeg and khus khus, the reason this one is for the evening.",
+  },
+  {
+    title: "Better absorption",
+    actives: "Black pepper, because curcumin on its own mostly leaves the way it came.",
+  },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -195,41 +214,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────────── the label section ───────────────────── */}
+      {/* ───────────────────── what is inside ───────────────────── */}
       <section className="border-y border-bark/10 bg-cream/50">
         <div className="mx-auto max-w-6xl px-5 py-24">
           <Reveal className="max-w-2xl">
             <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-              The back of the pack is the best part.
+              Every gram has a job.
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-stone">
-              Every active, every milligram, every reason it is in there. If an ingredient
-              cannot justify itself on the label, it does not go in the jar.
+              Golden Milk is not turmeric with a nice label on it. Four pathways, each
+              with the botanical that actually serves it — and the dose to match.
             </p>
           </Reveal>
 
-          <Reveal delay={120} className="mt-10">
-            <Image
-              src="/products/turmeric-latte-label.jpg"
-              alt="The full Golden Milk Turmeric Latte label: nutrition information, ingredients, the four-pathway recovery matrix and FSSAI details"
-              width={1107}
-              height={272}
-              sizes="(max-width: 1024px) 100vw, 1100px"
-              className="w-full rounded-xl border border-bark/10 shadow-[0_20px_50px_-30px_rgba(50,32,15,0.6)]"
-            />
-          </Reveal>
+          <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-14">
+            <Reveal className="order-2 lg:order-1">
+              <Image
+                src="/products/turmeric-root.jpg"
+                alt="Fresh turmeric root, sliced to show the colour, beside loose turmeric powder on a wooden board"
+                width={810}
+                height={681}
+                sizes="(max-width: 1024px) 90vw, 40vw"
+                className="w-full rounded-2xl shadow-[0_24px_54px_-32px_rgba(50,32,15,0.65)]"
+              />
+              <div className="mt-6 flex flex-wrap gap-2">
+                {[
+                  "No milk powder",
+                  "No maltodextrin",
+                  "No refined sugar",
+                  "No metal-ion fillers",
+                ].map((n) => (
+                  <span
+                    key={n}
+                    className="rounded-full border border-bark/15 bg-paper px-3 py-1.5 text-xs font-medium text-cocoa"
+                  >
+                    {n}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {[
-              ["100% uncut actives", "No milk powder, no maltodextrin, no metal-ion fillers."],
-              ["Nothing refined", "No refined sugar. Added sugars on the panel read zero."],
-              ["Named, not implied", "Turmeric, ashwagandha KSM-66, shatavari, saffron — by name."],
-            ].map(([title, body], i) => (
-              <Reveal key={title} delay={i * 90}>
-                <h3 className="font-display text-lg font-semibold">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-stone">{body}</p>
+            <div className="order-1 lg:order-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                The four-pathway recovery matrix
+              </p>
+              <ol className="mt-5">
+                {PATHWAYS.map((p, i) => (
+                  <Reveal key={p.title} delay={i * 80}>
+                    <li className="flex gap-5 border-b border-bark/10 py-5 last:border-0">
+                      <span className="font-display text-2xl font-semibold text-gold/60">
+                        0{i + 1}
+                      </span>
+                      <span>
+                        <span className="block font-display text-xl font-semibold">
+                          {p.title}
+                        </span>
+                        <span className="mt-1 block text-sm leading-relaxed text-stone">
+                          {p.actives}
+                        </span>
+                      </span>
+                    </li>
+                  </Reveal>
+                ))}
+              </ol>
+
+              <Reveal delay={320}>
+                <p className="mt-7 text-sm leading-relaxed text-stone">
+                  <span className="font-medium text-bark">The whole list:</span> turmeric,
+                  poppy seed powder, curcumin extract, ashwagandha KSM-66, shallaki
+                  extract, ginger, cardamom, nutmeg, black pepper, saffron. That is all of
+                  it — there is no second list.
+                </p>
+                <p className="mt-4 text-sm text-stone">
+                  12 kcal and <span className="font-medium text-bark">0&thinsp;g added sugar</span>{" "}
+                  per 3.5&thinsp;g serve. Contains poppy seeds; made in a facility that
+                  handles tree nuts and seeds.
+                </p>
               </Reveal>
-            ))}
+            </div>
           </div>
         </div>
       </section>

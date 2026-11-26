@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Link from "next/link";
 import { Logo, LogoMark } from "@/components/Logo";
+import { BRAND, PRELAUNCH_TODO } from "@/lib/brand";
 import "./globals.css";
 
 // Fraunces is a warm, slightly irregular serif — it reads as something made
@@ -35,8 +36,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const FSSAI_LICENCE = process.env.NEXT_PUBLIC_FSSAI_LICENCE ?? "";
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={display.variable + " " + sans.variable}>
@@ -62,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Contact
               </Link>
               <a
-                href="#waitlist"
+                href="/#waitlist"
                 className="whitespace-nowrap rounded-full bg-bark px-3.5 py-2 text-[0.7rem] font-semibold tracking-wide text-paper transition hover:bg-moss sm:px-4 sm:text-xs"
               >
                 Get early access
@@ -75,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <footer className="border-t border-bark/10 bg-bark text-paper">
           <div className="mx-auto max-w-6xl px-5 py-14">
-            <div className="flex flex-col gap-10 sm:flex-row sm:justify-between">
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr]">
               <div className="max-w-xs">
                 <span className="flex items-center gap-2.5">
                   <LogoMark className="h-8 w-8" />
@@ -88,36 +87,75 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </span>
                   </span>
                 </span>
-                <p className="mt-4 text-sm text-paper/60">
-                  Chosen with a farmer&rsquo;s eye. Formulated by a doctor. Proven by science.
+                <p className="mt-4 text-sm leading-relaxed text-paper/60">
+                  Chosen with a farmer&rsquo;s eye. Formulated by a doctor. Proven by
+                  science.
                 </p>
-                <p className="mt-4 text-sm text-paper/60">Pune, Maharashtra, India</p>
               </div>
 
-              <div className="flex gap-12 text-sm">
-                <div className="flex flex-col gap-2.5">
-                  <p className="text-xs uppercase tracking-widest text-paper/40">Brand</p>
-                  <Link href="/our-story" className="text-paper/70 transition hover:text-amber">
-                    Our story
-                  </Link>
-                  <Link href="/contact" className="text-paper/70 transition hover:text-amber">
-                    Contact
-                  </Link>
+              <div className="text-sm">
+                <p className="text-xs uppercase tracking-widest text-paper/40">Talk to us</p>
+                <div className="mt-3 flex flex-col gap-2.5">
                   <a
-                    href="https://www.instagram.com/protatva/"
+                    href={BRAND.phoneHref}
+                    className="text-paper/75 transition hover:text-amber"
+                  >
+                    {BRAND.phone}
+                  </a>
+                  <a
+                    href={"mailto:" + BRAND.email}
+                    className="break-all text-paper/75 transition hover:text-amber"
+                  >
+                    {BRAND.email}
+                  </a>
+                  <a
+                    href={BRAND.whatsappHref}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="text-paper/70 transition hover:text-amber"
+                    className="text-paper/75 transition hover:text-amber"
                   >
-                    Instagram
+                    WhatsApp us
+                  </a>
+                  <a
+                    href={BRAND.instagram}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-paper/75 transition hover:text-amber"
+                  >
+                    Instagram {BRAND.instagramHandle}
                   </a>
                 </div>
-                <div className="flex flex-col gap-2.5">
-                  <p className="text-xs uppercase tracking-widest text-paper/40">Legal</p>
-                  <Link href="/privacy" className="text-paper/70 transition hover:text-amber">
+              </div>
+
+              <div className="text-sm">
+                <p className="text-xs uppercase tracking-widest text-paper/40">
+                  Marketed by
+                </p>
+                <address className="mt-3 not-italic leading-relaxed text-paper/60">
+                  <span className="text-paper/80">{BRAND.legalName}</span>
+                  <br />
+                  {BRAND.address.map((line) => (
+                    <span key={line}>
+                      {line}
+                      <br />
+                    </span>
+                  ))}
+                </address>
+              </div>
+
+              <div className="text-sm">
+                <p className="text-xs uppercase tracking-widest text-paper/40">Brand</p>
+                <div className="mt-3 flex flex-col gap-2.5">
+                  <Link href="/our-story" className="text-paper/75 transition hover:text-amber">
+                    Our story
+                  </Link>
+                  <Link href="/contact" className="text-paper/75 transition hover:text-amber">
+                    Contact
+                  </Link>
+                  <Link href="/privacy" className="text-paper/75 transition hover:text-amber">
                     Privacy
                   </Link>
-                  <Link href="/terms" className="text-paper/70 transition hover:text-amber">
+                  <Link href="/terms" className="text-paper/75 transition hover:text-amber">
                     Terms
                   </Link>
                 </div>
@@ -125,20 +163,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
 
             <div className="mt-12 border-t border-paper/15 pt-6 text-xs text-paper/45">
-              {/*
-                Required on every page of a food business's website in India.
-                Set NEXT_PUBLIC_FSSAI_LICENCE before the storefront goes live.
-              */}
-              {FSSAI_LICENCE ? (
-                <p>FSSAI Licence No. {FSSAI_LICENCE}</p>
-              ) : (
-                <p className="text-clay">
-                  FSSAI licence number not configured — required before launch.
-                </p>
-              )}
+              <p>FSSAI Licence No. {BRAND.fssai}</p>
               <p className="mt-2">
-                © {new Date().getFullYear()} Protatva. All rights reserved.
+                © {new Date().getFullYear()} {BRAND.legalName}. All rights reserved.
               </p>
+
+              {/* Cleared by emptying PRELAUNCH_TODO in src/lib/brand.ts. */}
+              {PRELAUNCH_TODO.length ? (
+                <ul className="mt-4 space-y-1 text-clay">
+                  {PRELAUNCH_TODO.map((item) => (
+                    <li key={item}>Before launch: {item}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           </div>
         </footer>

@@ -30,7 +30,10 @@ export function Reveal({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // `top < 0` catches content the viewport jumped straight past — an
+        // anchor link, End, or a restored scroll position. Without it that
+        // content never intersects again and stays invisible for good.
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           setShown(true);
           observer.disconnect();
         }
