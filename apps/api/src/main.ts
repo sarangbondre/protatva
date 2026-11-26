@@ -15,7 +15,7 @@ async function bootstrap() {
   // The storefront and the console are separate origins, so CORS is explicit.
   app.enableCors({
     origin: [
-      process.env.STOREFRONT_ORIGIN ?? "http://localhost:3000",
+      process.env.STOREFRONT_ORIGIN ?? "http://localhost:3100",
       process.env.CONSOLE_ORIGIN ?? "http://localhost:5173",
     ],
     credentials: true,
