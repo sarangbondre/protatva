@@ -44,7 +44,7 @@ export function LeadsPage() {
             setQ(e.target.value);
             setPage(0);
           }}
-          placeholder="Search name, email or phone"
+          placeholder="Search by email or phone"
           style={styles.input}
         />
         <select
@@ -56,8 +56,7 @@ export function LeadsPage() {
           style={styles.select}
         >
           <option value="">All statuses</option>
-          <option value="pending">Pending</option>
-          <option value="verified">Verified</option>
+          <option value="subscribed">Subscribed</option>
           <option value="unsubscribed">Unsubscribed</option>
         </select>
       </div>
@@ -77,10 +76,10 @@ export function LeadsPage() {
         <tbody>
           {data?.items.map((lead) => (
             <tr key={lead.id}>
-              <td style={styles.td}>{lead.name}</td>
-              <td style={styles.td}>{lead.email}</td>
+              <td style={styles.td}>{lead.name ?? dash}</td>
+              <td style={styles.td}>{lead.email ?? dash}</td>
               <td style={{ ...styles.td, fontVariantNumeric: "tabular-nums" }}>
-                {lead.phone}
+                {lead.phone ?? dash}
               </td>
               <td style={styles.td}>
                 <span style={{ ...styles.pill, ...pillFor(lead.status) }}>{lead.status}</span>
@@ -126,10 +125,13 @@ export function LeadsPage() {
   );
 }
 
+/* The signup form takes a number or an email, not both, so one column is
+   always empty for a given lead. */
+const dash = <span style={{ color: "#C2C9C2" }}>—</span>;
+
 function pillFor(status: string): React.CSSProperties {
-  if (status === "verified") return { background: "#E2F0E9", color: "#0E6B52" };
   if (status === "unsubscribed") return { background: "#EEE", color: "#6B7670" };
-  return { background: "#F9EEDB", color: "#A96A12" };
+  return { background: "#E2F0E9", color: "#0E6B52" };
 }
 
 const styles: Record<string, React.CSSProperties> = {

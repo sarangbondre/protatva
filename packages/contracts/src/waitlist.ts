@@ -1,35 +1,49 @@
 import { z } from "zod";
-import { emailSchema, phoneSchema } from "./common";
+import { classifyContact } from "./common";
 
+/**
+ * One field. A mobile number or an email address — whichever the person
+ * reaches for first. Nothing else is asked at this stage; a name is worth
+ * asking for at the first order, not at the first glance.
+ */
 export const waitlistSignupInput = z.object({
-  name: z.string().trim().min(2).max(80),
-  email: emailSchema,
-  phone: phoneSchema,
+  contact: z
+    .string()
+    .trim()
+    .min(3)
+    .max(120)
+    .refine((v) => classifyContact(v) !== null, {
+      message: "Enter a mobile number or an email address",
+    }),
   source: z.string().trim().max(60).optional(),
-  consent: z.literal(true, {
-    errorMap: () => ({ message: "Consent is required to join the list" }),
-  }),
 });
 export type WaitlistSignupInput = z.infer<typeof waitlistSignupInput>;
 
-export const waitlistVerifyInput = z.object({
+export const waitlistSignupResult = z.object({
   leadId: z.string().uuid(),
-  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code"),
+  channel: z.enum(["email", "sms"]),
+  /** True when this contact was already on the list — not an error. */
+  alreadyOnList: z.boolean(),
 });
-export type WaitlistVerifyInput = z.infer<typeof waitlistVerifyInput>;
+export type WaitlistSignupResult = z.infer<typeof waitlistSignupResult>;
 
-export const leadStatus = z.enum(["pending", "verified", "unsubscribed"]);
+/**
+ * There is no verification step any more, so a lead is either on the list or
+ * off it. Double opt-in, if it is ever wanted, adds a status rather than
+ * changing these.
+ */
+export const leadStatus = z.enum(["subscribed", "unsubscribed"]);
 export type LeadStatus = z.infer<typeof leadStatus>;
 
 export const lead = z.object({
   id: z.string().uuid(),
-  name: z.string(),
-  email: z.string(),
-  phone: z.string(),
+  /** Null until we ask for it — the signup form does not. */
+  name: z.string().nullable(),
+  email: z.string().nullable(),
+  phone: z.string().nullable(),
   status: leadStatus,
   source: z.string().nullable(),
   createdAt: z.string(),
-  verifiedAt: z.string().nullable(),
 });
 export type Lead = z.infer<typeof lead>;
 

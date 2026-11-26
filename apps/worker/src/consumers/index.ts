@@ -52,13 +52,6 @@ const handlers: Partial<Record<EventName, Handler[]>> = {
       });
     },
   ],
-
-  "waitlist.signup.verified": [
-    async (envelope) => {
-      const payload = EVENT_CATALOG["waitlist.signup.verified"].payload.parse(envelope.payload);
-      console.log("[consumer] lead " + payload.leadId + " verified at " + payload.verifiedAt);
-    },
-  ],
 };
 
 export async function dispatch(envelope: Envelope, ctx: Ctx): Promise<void> {

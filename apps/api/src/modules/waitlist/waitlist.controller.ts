@@ -2,10 +2,8 @@ import { Body, Controller, Get, Header, Post, Query, UseGuards, UsePipes } from 
 import {
   leadListQuery,
   waitlistSignupInput,
-  waitlistVerifyInput,
   type LeadListQuery,
   type WaitlistSignupInput,
-  type WaitlistVerifyInput,
 } from "@protatva/contracts";
 import { ZodValidationPipe } from "../../common/zod-validation.pipe";
 import { StaffAuthGuard } from "../identity/staff-auth.guard";
@@ -20,12 +18,6 @@ export class WaitlistPublicController {
   @UsePipes(new ZodValidationPipe(waitlistSignupInput))
   signup(@Body() body: WaitlistSignupInput) {
     return this.waitlist.signup(body);
-  }
-
-  @Post("verify")
-  @UsePipes(new ZodValidationPipe(waitlistVerifyInput))
-  verify(@Body() body: WaitlistVerifyInput) {
-    return this.waitlist.verify(body);
   }
 }
 

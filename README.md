@@ -4,7 +4,7 @@ Organic food D2C. Two applications, one modular event-driven backend.
 
 | Surface | App | Runs on | Domain |
 |---|---|---|---|
-| Storefront | `apps/storefront` | Next.js 15, port 3000 | `protatvanutrition.com` |
+| Storefront | `apps/storefront` | Next.js 15, port 3100 | `protatvanutrition.com` |
 | Console | `apps/console` | React + Vite, port 5173 | `console.protatvanutrition.com` |
 | API | `apps/api` | NestJS, port 4000 | `/api` on both |
 | Worker | `apps/worker` | Node + BullMQ | — |
@@ -33,32 +33,36 @@ machine already runs its own Postgres and Redis on 5432/6379, and a container bo
 there is shadowed by them without any error. Override with `POSTGRES_HOST_PORT` and
 `REDIS_HOST_PORT` if you prefer different ones.
 
-Then open <http://localhost:3000> for the storefront and <http://localhost:5173> for the
+Then open <http://localhost:3100> for the storefront and <http://localhost:5173> for the
 console. Sign in to the console with `SEED_STAFF_EMAIL` / `SEED_STAFF_PASSWORD` from
 `.env` — the API creates that user on first boot if the table is empty, and logs a warning
 telling you to change the password.
 
-Notification drivers default to `log`, so the OTP code is **printed to the worker's
-console**. Nothing needs credentials to run the full signup flow locally.
+Notification drivers default to `log`, so the welcome message is **printed to the
+worker's console**. Nothing needs credentials to run the full signup flow locally.
 
 ## How a request becomes an event
 
-Joining the waiting list exercises every seam in the architecture:
+Joining the waiting list exercises every seam in the architecture. The form takes
+**one field** — a mobile number or an email address, whichever the person reaches
+for — and works out which it got. There is no name and no one-time code: a
+pre-launch list is not an account, and each extra box costs more signups than the
+stray typo it catches.
 
 ```
-POST /api/waitlist                       storefront → api
+POST /api/waitlist   {"contact": "9820041234"}      storefront → api
   └─ one transaction
        ├─ insert waitlist.leads                   waitlist module
-       ├─ insert identity.otp_codes               identity module, via OtpService
        ├─ insert platform.outbox  waitlist.signup.created
        └─ insert platform.outbox  notification.requested
   COMMIT  ← the event cannot be lost after this point
 
   relay (apps/worker)   claims rows FOR UPDATE SKIP LOCKED → BullMQ
-  consumer              renders the template → driver → SMS
-
-POST /api/waitlist/verify → lead verified, waitlist.signup.verified published
+  consumer              renders the template → driver → SMS or email
 ```
+
+A contact already on the list comes back `{alreadyOnList: true}` rather than an
+error — signing up twice is someone who forgot, not a failure.
 
 ## The rules that keep it modular
 
@@ -113,21 +117,19 @@ provider does not reach into domain code.
 
 ## Verified on 26 Nov 2026
 
-The whole P0 path was exercised against live Postgres and Redis:
+The whole P0 path was exercised in a browser against live Postgres and Redis:
 
-- `POST /api/waitlist` wrote the lead, the OTP and two outbox rows in one transaction
-- the relay drained both within a second and the worker handled them
-- the OTP reached the log driver and verified; a wrong code was rejected
-- `POST /api/waitlist/verify` flipped the lead to verified and published
-  `waitlist.signup.verified`
-- `/api/admin/leads` refused an anonymous request, then returned the lead and the CSV
-  after a staff login
-- malformed input was rejected field-by-field by the shared contracts schema
+- the one-field form rejected `nope` inline, without a round trip
+- a mobile number and an email address each created a lead, published
+  `waitlist.signup.created` and reached the log driver within a second
+- posting the same number again returned `alreadyOnList` instead of an error
+- the console listed all three leads as `subscribed` and exported them as CSV
+- the storefront was checked at 375px and at desktop width
 
 Test rows were deleted afterwards; the seeded staff user remains.
 
-**Not yet exercised:** the storefront and console in a browser (both build and
-typecheck, but no page has been clicked through), Caddy, and the CI workflow.
+**Not yet exercised:** Caddy, and the storefront's static pages beyond the home
+page (Our story, Privacy, Terms and Contact still carry placeholder copy).
 
 ## Deploying
 

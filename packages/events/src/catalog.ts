@@ -20,21 +20,10 @@ export const WaitlistSignupCreated = defineEvent(
   1,
   z.object({
     leadId: z.string().uuid(),
-    name: z.string(),
-    email: z.string(),
-    phone: z.string(),
+    /** Which kind of contact we were given — the form accepts either. */
+    channel: z.enum(["email", "sms"]),
+    contact: z.string(),
     source: z.string().nullable(),
-  }),
-);
-
-export const WaitlistSignupVerified = defineEvent(
-  "waitlist.signup.verified",
-  1,
-  z.object({
-    leadId: z.string().uuid(),
-    email: z.string(),
-    phone: z.string(),
-    verifiedAt: z.string(),
   }),
 );
 
@@ -51,7 +40,6 @@ export const NotificationRequested = defineEvent(
 
 export const EVENT_CATALOG = {
   [WaitlistSignupCreated.name]: WaitlistSignupCreated,
-  [WaitlistSignupVerified.name]: WaitlistSignupVerified,
   [NotificationRequested.name]: NotificationRequested,
 } as const;
 

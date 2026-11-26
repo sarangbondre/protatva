@@ -2,11 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -16,14 +11,49 @@ body {
   color: theme("colors.bark");
 }
 
+::selection {
+  background: theme("colors.amber");
+  color: theme("colors.bark");
+}
+
+/*
+  Scroll reveal. The element starts shifted and transparent; <Reveal> adds
+  `is-in` the first time it crosses into the viewport. Done in CSS rather than
+  with a library so there is nothing to ship and nothing to configure.
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+  Respecting prefers-reduced-motion is not a nicety here: a floating jar and a
+  marquee are exactly the kind of movement that makes some people ill.
+*/
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

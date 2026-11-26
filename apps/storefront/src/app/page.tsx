@@ -1,65 +1,296 @@
+import Image from "next/image";
+import { LogoMark } from "@/components/Logo";
+import { Reveal } from "@/components/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
-const VALUES = [
+const PROMISES = [
+  "Chosen with a farmer's eye",
+  "Formulated by a doctor",
+  "Proven by science",
+  "Clean labels, nothing hidden",
+];
+
+const PRODUCTS = [
   {
-    title: "Grown, not assembled",
-    body: "Single-origin staples from farms we have visited, with the grower named on the pack.",
+    name: "Hemp Gold",
+    line: "Premium hemp protein",
+    body: "A complete plant protein, with nothing synthetic added.",
+    tint: "from-[#EADCC2] to-[#CBB68B]",
   },
   {
-    title: "Nothing you cannot pronounce",
-    body: "No preservatives, no colour, no filler. The ingredient list is the whole story.",
+    name: "Provita",
+    line: "Hemp & nuts, for kids",
+    body: "Everyday nutrition they will actually finish.",
+    tint: "from-[#F3E3CD] to-[#E0C49B]",
   },
   {
-    title: "Proof, not adjectives",
-    body: "Certification numbers and batch lab reports published against every lot we ship.",
+    name: "Turmeric Latte",
+    line: "PM nocturnal elixir",
+    body: "An adaptogenic golden blend for the end of the day.",
+    tint: "from-[#F7DFA8] to-[#E6AE3C]",
+    photo: "/products/turmeric-latte.jpg",
+  },
+  {
+    name: "Spirulina",
+    line: "Whole-food micronutrients",
+    body: "The small stuff you keep missing, in one clean capsule.",
+    tint: "from-[#DCE7CB] to-[#A9C27E]",
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <section className="mx-auto max-w-5xl px-5 pb-20 pt-20 sm:pt-28">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-moss">
-          Launching 2027
-        </p>
-        <h1 className="mt-5 max-w-3xl font-display text-4xl leading-[1.08] tracking-tight sm:text-6xl">
-          Organic food that can tell you where it came from.
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-stone">
-          We are building a small range of organic and natural staples, sourced from farms
-          we know by name and sold with the paperwork to prove it.
-        </p>
+      {/* ───────────────────────── hero ───────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-70"
+          style={{
+            background:
+              "radial-gradient(70% 60% at 72% 28%, rgba(235,179,74,0.38) 0%, rgba(253,248,239,0) 70%)",
+          }}
+          aria-hidden
+        />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
+          <Reveal>
+            <p className="inline-flex items-center gap-2 rounded-full border border-bark/10 bg-white/70 px-3.5 py-1.5 text-xs tracking-wide text-stone">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-leaf" />
+              A family-made nutrition brand · Pune
+            </p>
+
+            <h1 className="mt-6 max-w-[16ch] font-display text-[2.6rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl">
+              Natural and effective.
+              <span className="block text-cocoa">You shouldn&rsquo;t have to choose.</span>
+            </h1>
+
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-stone">
+              Protatva closes the everyday nutrition gap — macro and micro — with fully
+              natural supplements. No fillers, no hidden actives, no fine print.
+            </p>
+
+            <div id="waitlist" className="mt-9 max-w-lg scroll-mt-28">
+              <p className="mb-3 font-display text-xl">Want the first batch?</p>
+              <WaitlistForm />
+            </div>
+          </Reveal>
+
+          {/* The jar, floating over a turmeric glow, with dust rising off it. */}
+          <Reveal delay={120} className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="relative aspect-square">
+              <div
+                className="absolute inset-[8%] animate-glow rounded-full blur-2xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(235,179,74,0.75) 0%, rgba(201,138,18,0.28) 45%, rgba(253,248,239,0) 72%)",
+                }}
+                aria-hidden
+              />
+
+              <Image
+                src="/products/turmeric-latte.jpg"
+                alt="A jar of Protatva Golden Milk Turmeric Latte beside fresh turmeric root"
+                width={1254}
+                height={1254}
+                priority
+                sizes="(max-width: 1024px) 90vw, 46vw"
+                className="relative animate-float rounded-[2rem] shadow-[0_30px_70px_-30px_rgba(50,32,15,0.55)]"
+              />
+
+              {/* Turmeric dust. Decorative, and the first thing reduced-motion kills. */}
+              <div className="pointer-events-none absolute inset-0" aria-hidden>
+                {[
+                  { left: "14%", top: "72%", size: 7, delay: "0s" },
+                  { left: "31%", top: "84%", size: 5, delay: "1.6s" },
+                  { left: "58%", top: "88%", size: 9, delay: "3.1s" },
+                  { left: "78%", top: "76%", size: 6, delay: "4.4s" },
+                  { left: "88%", top: "60%", size: 4, delay: "6s" },
+                ].map((d) => (
+                  <span
+                    key={d.left + d.top}
+                    className="absolute animate-drift rounded-full bg-amber/80"
+                    style={{
+                      left: d.left,
+                      top: d.top,
+                      width: d.size,
+                      height: d.size,
+                      animationDelay: d.delay,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-5 text-center text-sm text-stone">
+              <span className="font-medium text-bark">Golden Milk Turmeric Latte</span> · the
+              first of four
+            </p>
+          </Reveal>
+        </div>
       </section>
 
-      <section className="border-y border-bark/10 bg-white/60">
-        <div className="mx-auto grid max-w-5xl gap-10 px-5 py-16 sm:grid-cols-3">
-          {VALUES.map((v) => (
-            <div key={v.title}>
-              <h2 className="font-display text-xl">{v.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-stone">{v.body}</p>
+      {/* ──────────────────── promise marquee ──────────────────── */}
+      <section className="overflow-hidden border-y border-bark/10 bg-cream/60 py-3.5">
+        <div className="flex w-max animate-marquee">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0" aria-hidden={copy === 1}>
+              {PROMISES.map((p) => (
+                <span
+                  key={p}
+                  className="flex items-center gap-4 whitespace-nowrap px-6 text-sm tracking-wide text-cocoa"
+                >
+                  {p}
+                  <span className="text-gold">✦</span>
+                </span>
+              ))}
             </div>
           ))}
         </div>
       </section>
 
-      <section id="waitlist" className="mx-auto max-w-5xl px-5 py-20">
-        <div className="grid gap-12 sm:grid-cols-2">
-          <div>
-            <h2 className="font-display text-3xl leading-tight">
-              Be told first, and only when it matters.
+      {/* ───────────────────────── products ───────────────────────── */}
+      <section className="mx-auto max-w-6xl px-5 py-24">
+        <Reveal>
+          <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
+            Four ways to close the gap.
+          </h2>
+          <p className="mt-4 max-w-xl text-lg text-stone">
+            A short range, each one built for a job your day actually has.
+          </p>
+        </Reveal>
+
+        <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          {PRODUCTS.map((p, i) => (
+            <Reveal key={p.name} delay={i * 90}>
+              <article className="group h-full overflow-hidden rounded-2xl border border-bark/10 bg-white/70 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-28px_rgba(50,32,15,0.5)]">
+                <div
+                  className={
+                    "relative aspect-[4/3] overflow-hidden bg-gradient-to-br " + p.tint
+                  }
+                >
+                  {p.photo ? (
+                    <Image
+                      src={p.photo}
+                      alt={"Protatva " + p.name}
+                      fill
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 23vw"
+                      className="object-cover transition duration-700 group-hover:scale-[1.07]"
+                    />
+                  ) : (
+                    <LogoMark className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 opacity-30 transition duration-700 group-hover:scale-110 group-hover:opacity-45" />
+                  )}
+                  <span className="absolute left-3 top-3 rounded-full bg-paper/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-widest text-cocoa">
+                    Coming soon
+                  </span>
+                </div>
+
+                <div className="p-5">
+                  <h3 className="font-display text-xl font-semibold">{p.name}</h3>
+                  <p className="mt-0.5 text-sm text-gold">{p.line}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-stone">{p.body}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────────────────── the label section ───────────────────── */}
+      <section className="border-y border-bark/10 bg-cream/50">
+        <div className="mx-auto max-w-6xl px-5 py-24">
+          <Reveal className="max-w-2xl">
+            <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
+              The back of the pack is the best part.
             </h2>
-            <p className="mt-4 text-stone">
-              Leave your number and we will send one message before launch, and one on the
-              day the first products go live.
+            <p className="mt-4 text-lg leading-relaxed text-stone">
+              Every active, every milligram, every reason it is in there. If an ingredient
+              cannot justify itself on the label, it does not go in the jar.
             </p>
-            <p className="mt-4 text-sm text-stone">
-              We verify your mobile number with a one-time code so the launch list stays
-              real.
+          </Reveal>
+
+          <Reveal delay={120} className="mt-10">
+            <Image
+              src="/products/turmeric-latte-label.jpg"
+              alt="The full Golden Milk Turmeric Latte label: nutrition information, ingredients, the four-pathway recovery matrix and FSSAI details"
+              width={1107}
+              height={272}
+              sizes="(max-width: 1024px) 100vw, 1100px"
+              className="w-full rounded-xl border border-bark/10 shadow-[0_20px_50px_-30px_rgba(50,32,15,0.6)]"
+            />
+          </Reveal>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+            {[
+              ["100% uncut actives", "No milk powder, no maltodextrin, no metal-ion fillers."],
+              ["Nothing refined", "No refined sugar. Added sugars on the panel read zero."],
+              ["Named, not implied", "Turmeric, ashwagandha KSM-66, shatavari, saffron — by name."],
+            ].map(([title, body], i) => (
+              <Reveal key={title} delay={i * 90}>
+                <h3 className="font-display text-lg font-semibold">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone">{body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────────────── the family behind it ───────────────────── */}
+      <section className="mx-auto max-w-6xl px-5 py-24">
+        <Reveal>
+          <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
+            Two people. One argument, settled.
+          </h2>
+          <p className="mt-4 max-w-xl text-lg text-stone">
+            Protatva is what happens when a farmer and a doctor have to agree on the same
+            jar.
+          </p>
+        </Reveal>
+
+        <div className="mt-12 grid gap-7 sm:grid-cols-2">
+          {[
+            {
+              title: "The farmer's eye",
+              body: "Knows which soil the turmeric came out of, and which season it should not have. Ingredients are chosen before they are formulated.",
+            },
+            {
+              title: "The doctor's formula",
+              body: "Knows what a dose has to be to do anything at all. Nothing goes in at a sprinkle so it can be printed on the front.",
+            },
+          ].map((c, i) => (
+            <Reveal key={c.title} delay={i * 110}>
+              <article className="h-full rounded-2xl border border-bark/10 bg-white/70 p-8">
+                <LogoMark className="h-10 w-10" />
+                <h3 className="mt-5 font-display text-2xl font-semibold">{c.title}</h3>
+                <p className="mt-3 leading-relaxed text-stone">{c.body}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────────────────────── closing CTA ───────────────────────── */}
+      <section className="relative overflow-hidden bg-bark text-paper">
+        <div
+          className="pointer-events-none absolute inset-0 animate-glow"
+          style={{
+            background:
+              "radial-gradient(60% 70% at 80% 30%, rgba(235,179,74,0.22) 0%, rgba(50,32,15,0) 70%)",
+          }}
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-6xl px-5 py-24">
+          <Reveal className="max-w-2xl">
+            <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
+              Be first in line.
+            </h2>
+            <p className="mt-4 text-lg text-paper/70">
+              Drop a number or an email. One message before we launch, one on the day the
+              first jars ship, and that is the whole relationship until you want more.
             </p>
-          </div>
-          <div className="rounded-xl border border-bark/10 bg-white p-6 shadow-sm">
-            <WaitlistForm />
-          </div>
+            <div className="mt-8 max-w-lg">
+              <WaitlistForm tone="dark" />
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
