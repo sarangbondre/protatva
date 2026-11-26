@@ -1,0 +1,46 @@
+{
+	email {$ACME_EMAIL}
+}
+
+# The storefront on the apex. The API is served from the same origin so that
+# session cookies stay first-party and no CORS preflight is needed.
+{$STOREFRONT_DOMAIN} {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+
+	handle {
+		reverse_proxy storefront:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}
+
+# The console is a static bundle baked into this image — no Node process, so it
+# costs nothing but disk. Its own origin, so a storefront compromise cannot read
+# the staff session cookie.
+{$CONSOLE_DOMAIN} {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+
+	handle {
+		root * /srv/console
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Robots-Tag "noindex, nofollow"
+		X-Frame-Options "DENY"
+	}
+}

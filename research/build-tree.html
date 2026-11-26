@@ -1,0 +1,480 @@
+<title>Protatva Build Tree</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: two parallel columns — storefront on the apex domain, console on its subdomain — over a shared services strip. */
+:root{
+  --bg:#F6F8F5; --surface:#FFFFFF; --surface-2:#EFF3EE;
+  --ink:#141C17; --muted:#5C6A61; --line:#DCE3DC;
+  --shop:#0E6B52; --shop-soft:#E2F0E9;
+  --ops:#2F5C96; --ops-soft:#E4EBF5;
+  --core:#6B4E8C; --core-soft:#EDE6F3;
+  --p0:#B83F37; --p0-soft:#F8E6E4;
+  --p1:#A96A12; --p1-soft:#F7EDDC;
+  --p2:#5C6A61; --p2-soft:#E8EDE9;
+  --font-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1310; --surface:#151C17; --surface-2:#1B241D;
+  --ink:#E7EDE8; --muted:#90A096; --line:#263029;
+  --shop:#53C193; --shop-soft:#162E25;
+  --ops:#7FA9E0; --ops-soft:#16212F;
+  --core:#B294D4; --core-soft:#241B2E;
+  --p0:#F07C72; --p0-soft:#301E1C;
+  --p1:#E0A445; --p1-soft:#2E2518;
+  --p2:#90A096; --p2-soft:#202923;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E1310; --surface:#151C17; --surface-2:#1B241D;
+  --ink:#E7EDE8; --muted:#90A096; --line:#263029;
+  --shop:#53C193; --shop-soft:#162E25;
+  --ops:#7FA9E0; --ops-soft:#16212F;
+  --core:#B294D4; --core-soft:#241B2E;
+  --p0:#F07C72; --p0-soft:#301E1C;
+  --p1:#E0A445; --p1-soft:#2E2518;
+  --p2:#90A096; --p2-soft:#202923;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+header{padding-block:40px 22px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--font-display);font-size:clamp(28px,5vw,46px);line-height:1.04;font-weight:700;margin:0 0 12px;text-wrap:balance;letter-spacing:-.022em}
+.lede{color:var(--muted);max-width:64ch;margin:0}
+.note-arch{margin:18px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--core);border-radius:6px;background:var(--surface);font-size:13.5px;color:var(--muted);max-width:78ch}
+.note-arch b{color:var(--ink)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+.chip{font-family:var(--font-mono);font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip:hover{border-color:var(--muted)}
+.chip:focus-visible{outline:2px solid var(--ops);outline-offset:2px}
+.chip .n{font-weight:400;opacity:.7}
+.chip[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.chip[data-f="P0"][aria-pressed="true"]{color:var(--p0);border-color:var(--p0);background:var(--p0-soft)}
+.chip[data-f="P1"][aria-pressed="true"]{color:var(--p1);border-color:var(--p1);background:var(--p1-soft)}
+.chip[data-f="P2"][aria-pressed="true"]{color:var(--p2);border-color:var(--p2);background:var(--p2-soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;align-items:start}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.col{min-width:0;display:grid;gap:12px;align-content:start}
+.colhead{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--surface);border-top:3px solid var(--tint)}
+.col-shop{--tint:var(--shop);--tint-soft:var(--shop-soft)}
+.col-ops{--tint:var(--ops);--tint-soft:var(--ops-soft)}
+.col-core{--tint:var(--core);--tint-soft:var(--core-soft)}
+.colhead .host{font-family:var(--font-mono);font-size:11.5px;color:var(--tint);background:var(--tint-soft);border-radius:4px;padding:4px 8px;display:inline-block;margin-bottom:9px;word-break:break-all}
+.colhead h2{font-family:var(--font-display);font-size:21px;font-weight:700;margin:0 0 6px;letter-spacing:-.015em}
+.colhead p{margin:0;font-size:13.5px;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.block.empty{display:none}
+.bh{display:flex;gap:10px;align-items:baseline;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.num{font-family:var(--font-mono);font-size:10.5px;color:var(--tint);flex:0 0 auto;font-weight:600}
+.bt{flex:1 1 auto;min-width:0}
+.bt h3{font-family:var(--font-display);font-size:15.5px;font-weight:700;margin:0;letter-spacing:-.01em}
+.bt p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+ul.tree{list-style:none;margin:0;padding:8px 14px 12px 8px}
+ul.tree li{position:relative;padding-left:20px}
+ul.tree li::before{content:"";position:absolute;left:3px;top:0;bottom:0;border-left:1px solid var(--line)}
+ul.tree li:last-child::before{bottom:auto;height:15px}
+ul.tree li::after{content:"";position:absolute;left:3px;top:15px;width:11px;border-top:1px solid var(--line)}
+.node{display:flex;gap:8px;align-items:flex-start;padding:3.5px 0;min-width:0}
+.pri{flex:0 0 auto;font-family:var(--font-mono);font-size:9.5px;font-weight:600;line-height:1;padding:4px 4.5px;border-radius:3px;margin-top:3px}
+.pri-P0{color:var(--p0);background:var(--p0-soft)}
+.pri-P1{color:var(--p1);background:var(--p1-soft)}
+.pri-P2{color:var(--p2);background:var(--p2-soft)}
+.label{min-width:0}
+.label .nm{font-size:13.5px}
+.label .note{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.legend{display:grid;gap:9px;margin-top:26px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.legend h3{font-family:var(--font-display);font-size:14px;margin:0 0 2px}
+.legend div{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted)}
+footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 8px;max-width:76ch}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Protatva &middot; organic food D2C &middot; build plan</p>
+  <h1>What to build,<br>and where it lives</h1>
+  <p class="lede">Two applications against one set of services. The apex domain carries everything a customer needs to find a product and buy it. The console subdomain carries everything your team needs to run the business behind it.</p>
+  <p class="note-arch"><b>Architecture note.</b> WooCommerce's admin is <span style="font-family:var(--font-mono);font-size:12px">/wp-admin</span> on the same domain, so a console on its own subdomain means one of two things: a headless build (storefront app on the apex, admin app on the subdomain, both against the same APIs), or a custom admin consuming the WooCommerce REST API while <span style="font-family:var(--font-mono);font-size:12px">wp-admin</span> stays locked down. Settle this before development starts &mdash; it changes the cost and the timeline.</p>
+</header>
+
+<div class="bar" role="group" aria-label="Filter modules by build phase">
+  <button class="chip" data-f="all" aria-pressed="true">All <span class="n" id="n-all"></span></button>
+  <button class="chip" data-f="P0" aria-pressed="true">P0 &middot; Launch <span class="n" id="n-P0"></span></button>
+  <button class="chip" data-f="P1" aria-pressed="true">P1 &middot; Fast follow <span class="n" id="n-P1"></span></button>
+  <button class="chip" data-f="P2" aria-pressed="true">P2 &middot; Later <span class="n" id="n-P2"></span></button>
+</div>
+
+<div class="cols" id="cols"></div>
+<div id="core"></div>
+
+<div class="legend">
+  <h3>Phases</h3>
+  <div><span class="pri pri-P0">P0</span><span><b>Launch</b> &mdash; the store cannot open without it. Includes the food-compliance blocks: FSSAI licence display, certification marks, batch and expiry.</span></div>
+  <div><span class="pri pri-P1">P1</span><span><b>Fast follow</b> &mdash; build within the first quarter. Mostly retention and operational leverage: subscriptions, abandoned cart, reviews, support desk.</span></div>
+  <div><span class="pri pri-P2">P2</span><span><b>Later</b> &mdash; worth having once volume justifies it. Multi-warehouse, BI, marketplace sync, loyalty.</span></div>
+</div>
+
+<footer>
+  <p><b>Scope against the RGB proposal.</b> The &#8377;40,000 WordPress + WooCommerce scope covers roughly the storefront's P0 discovery, PDP, cart, checkout, account and content blocks, plus basic stock and the stock WooCommerce admin. Nearly everything in the console column beyond stock WooCommerce screens, and every food-compliance module, sits outside it.</p>
+  <p><b>Food-specific modules</b> are flagged where they exist: FSSAI, organic certification, batch and expiry, FEFO allocation, traceability and recall. These are not optional for a packaged-food brand in India.</p>
+</footer>
+</div>
+
+<script>
+const STORE = [
+  {t:"Discovery & Navigation", s:"How someone finds the right product", c:[
+    {n:"Home and merchandising slots", p:"P0"},
+    {n:"Global navigation and category menu", p:"P0"},
+    {n:"Category and collection pages", p:"P0"},
+    {n:"Product search with autocomplete", p:"P0", note:"Typo tolerance and synonyms — “atta”, “wheat flour”"},
+    {n:"Filters and sort", p:"P0", note:"Category, price, pack size, certification, dietary tag"},
+    {n:"Breadcrumbs", p:"P0"},
+    {n:"Curated collections", p:"P1", note:"Bestsellers, new, combos, gifting"},
+    {n:"Recently viewed", p:"P2"},
+    {n:"Recommendations engine", p:"P2", note:"Related, frequently bought together"}
+  ]},
+  {t:"Product Page", s:"The page that has to do the convincing", c:[
+    {n:"Image gallery with zoom", p:"P0"},
+    {n:"Variant selector", p:"P0", note:"Pack size and weight"},
+    {n:"Price, MRP and savings display", p:"P0"},
+    {n:"Nutritional panel and ingredients", p:"P0", note:"Food-category expectation"},
+    {n:"Certification marks and lab reports", p:"P0", note:"Jaivik Bharat / India Organic / NPOP"},
+    {n:"Stock status and low-stock nudge", p:"P0"},
+    {n:"Add to cart and buy now", p:"P0"},
+    {n:"Sourcing and farm story module", p:"P1"},
+    {n:"Delivery estimate by pincode", p:"P1"},
+    {n:"Reviews, ratings and photo reviews", p:"P1"},
+    {n:"Subscribe and save", p:"P1"},
+    {n:"Bundles and combos", p:"P1"},
+    {n:"Cross-sell strip", p:"P2"},
+    {n:"Customer Q&A", p:"P2"}
+  ]},
+  {t:"Cart & Checkout", s:"The conversion path", c:[
+    {n:"Cart drawer and cart page", p:"P0"},
+    {n:"Quantity edit and remove", p:"P0"},
+    {n:"Coupon entry", p:"P0"},
+    {n:"Address capture and address book", p:"P0"},
+    {n:"Pincode serviceability check", p:"P0"},
+    {n:"Shipping method selection", p:"P0"},
+    {n:"Payments — UPI, cards, netbanking, wallets", p:"P0"},
+    {n:"Cash on delivery", p:"P0", note:"Decide early; it drives your RTO exposure"},
+    {n:"Order summary with GST breakup", p:"P0"},
+    {n:"Guest checkout", p:"P0"},
+    {n:"Order confirmation page", p:"P0"},
+    {n:"Free-shipping threshold nudge", p:"P1"},
+    {n:"Abandoned cart capture", p:"P1"},
+    {n:"Save for later", p:"P2"}
+  ]},
+  {t:"Account & Retention", s:"The logged-in relationship", c:[
+    {n:"Register and login", p:"P0", note:"OTP-first works best in India"},
+    {n:"Profile and preferences", p:"P0"},
+    {n:"Order history", p:"P0"},
+    {n:"Order tracking", p:"P0"},
+    {n:"Saved addresses", p:"P0"},
+    {n:"Reorder in one tap", p:"P1"},
+    {n:"Return and refund request", p:"P1"},
+    {n:"Subscription self-management", p:"P1", note:"Pause, skip, swap, cancel"},
+    {n:"Wishlist", p:"P2"},
+    {n:"Loyalty points and wallet", p:"P2"},
+    {n:"Referral", p:"P2"}
+  ]},
+  {t:"Trust & Content", s:"Why a stranger should buy food from you", c:[
+    {n:"About / Our Story / Philosophy", p:"P0"},
+    {n:"FSSAI licence number display", p:"P0", note:"Legally required to sell food online in India"},
+    {n:"Certifications page", p:"P0"},
+    {n:"Policies — privacy, T&C, shipping, returns", p:"P0"},
+    {n:"Contact", p:"P0"},
+    {n:"FAQ", p:"P1"},
+    {n:"Blog, recipes and articles", p:"P1"},
+    {n:"Sourcing and farmer stories", p:"P1"},
+    {n:"Cookie consent", p:"P1"}
+  ]},
+  {t:"Engagement & Support", s:"Reaching a human, and being reached", c:[
+    {n:"WhatsApp click-to-chat", p:"P0"},
+    {n:"Newsletter signup", p:"P1"},
+    {n:"Back-in-stock notify me", p:"P1"},
+    {n:"Live chat or bot", p:"P2"},
+    {n:"Notification preferences", p:"P2"}
+  ]},
+  {t:"Storefront Platform", s:"Non-functional, but launch-blocking", c:[
+    {n:"Mobile-first responsive build", p:"P0"},
+    {n:"SEO — meta, canonical, sitemaps, robots", p:"P0"},
+    {n:"Structured data", p:"P0", note:"Product, Offer, Review, FAQ, Breadcrumb schema"},
+    {n:"GA4 ecommerce event tracking", p:"P0", note:"view_item through purchase"},
+    {n:"Error and empty states", p:"P0"},
+    {n:"Core Web Vitals and image CDN", p:"P1"},
+    {n:"Meta Pixel and Conversions API", p:"P1"},
+    {n:"Accessibility conformance", p:"P2"}
+  ]}
+];
+
+const CONSOLE = [
+  {t:"Identity & Access", s:"Who gets in, and to what", c:[
+    {n:"Staff login with 2FA", p:"P0"},
+    {n:"Roles and permissions", p:"P0", note:"Admin, ops, CS, marketing, finance, warehouse"},
+    {n:"Session management", p:"P0"},
+    {n:"Audit log", p:"P1", note:"Who changed which price, and when"}
+  ]},
+  {t:"Catalog Management", s:"The product master", c:[
+    {n:"Product create, edit, archive", p:"P0"},
+    {n:"Variants, pack sizes and SKUs", p:"P0"},
+    {n:"Categories and collections", p:"P0"},
+    {n:"Pricing, MRP, tax class", p:"P0", note:"GST rate and HSN code per SKU"},
+    {n:"Media library", p:"P0"},
+    {n:"Nutritional and ingredient data", p:"P0"},
+    {n:"Certification and lab-report vault", p:"P0", note:"With expiry dates"},
+    {n:"Publish, unpublish and scheduling", p:"P1"},
+    {n:"Bulk import and export", p:"P1", note:"CSV, for catalogue-wide price changes"},
+    {n:"Bundle and combo builder", p:"P1"}
+  ]},
+  {t:"Inventory & Warehouse", s:"Knowing what you have, and how fresh it is", c:[
+    {n:"Stock levels per SKU", p:"P0"},
+    {n:"Batch / lot and expiry tracking", p:"P0", note:"Non-negotiable for packaged food"},
+    {n:"Stock adjustments with reason codes", p:"P0"},
+    {n:"Low-stock and near-expiry alerts", p:"P0"},
+    {n:"FEFO allocation", p:"P1", note:"First-expiry-first-out on picking"},
+    {n:"Purchase orders and goods receipt", p:"P1"},
+    {n:"Supplier and vendor master", p:"P1"},
+    {n:"Cycle counts and stock audit", p:"P2"},
+    {n:"Multi-warehouse / multi-location", p:"P2"}
+  ]},
+  {t:"Order Management", s:"Everything after Pay Now", c:[
+    {n:"Order list, search and filters", p:"P0"},
+    {n:"Order detail and timeline", p:"P0"},
+    {n:"Status workflow", p:"P0", note:"New, confirmed, packed, shipped, delivered"},
+    {n:"Payment status and reconciliation", p:"P0"},
+    {n:"Invoice generation", p:"P0", note:"GST-compliant"},
+    {n:"Packing slip and label printing", p:"P0"},
+    {n:"Cancel and edit order", p:"P0"},
+    {n:"COD verification queue", p:"P1"},
+    {n:"Manual order creation", p:"P1", note:"For phone and WhatsApp orders"},
+    {n:"Split and partial fulfilment", p:"P2"}
+  ]},
+  {t:"Shipping & Logistics", s:"Getting the box out the door", c:[
+    {n:"Courier aggregator integration", p:"P0", note:"Shiprocket, Delhivery or similar"},
+    {n:"Pincode serviceability master", p:"P0"},
+    {n:"Rate and zone rules", p:"P0"},
+    {n:"AWB generation and manifest", p:"P0"},
+    {n:"Tracking sync back to customer", p:"P0"},
+    {n:"Pickup scheduling", p:"P1"},
+    {n:"NDR management", p:"P1", note:"Failed delivery follow-up"},
+    {n:"RTO handling and reconciliation", p:"P1"},
+    {n:"Delivery SLA dashboard", p:"P2"}
+  ]},
+  {t:"Returns & Refunds", s:"The unhappy path, handled", c:[
+    {n:"Return request queue", p:"P1"},
+    {n:"Approval workflow", p:"P1"},
+    {n:"Refund initiation and status", p:"P1"},
+    {n:"Reverse pickup", p:"P1"},
+    {n:"QC on returned goods", p:"P2", note:"Food returns rarely go back to saleable stock"},
+    {n:"Credit notes", p:"P2"}
+  ]},
+  {t:"Customers & CRM", s:"Who buys, and how often", c:[
+    {n:"Customer list and profile", p:"P0"},
+    {n:"Order history per customer", p:"P0"},
+    {n:"Notes and tags", p:"P1"},
+    {n:"LTV, AOV and order frequency", p:"P1"},
+    {n:"Segments and cohorts", p:"P2"},
+    {n:"Data export and deletion requests", p:"P2"}
+  ]},
+  {t:"Subscriptions", s:"Recurring revenue, if you build it", c:[
+    {n:"Subscription list and detail", p:"P1"},
+    {n:"Upcoming renewal calendar", p:"P1"},
+    {n:"Act on behalf of customer", p:"P1", note:"Pause, skip, swap, cancel"},
+    {n:"Failed payment retry and dunning", p:"P1"},
+    {n:"Churn and cohort view", p:"P2"}
+  ]},
+  {t:"Promotions & Pricing", s:"Discounting without losing the plot", c:[
+    {n:"Coupon builder", p:"P0", note:"Code, percentage, flat, minimum cart"},
+    {n:"Usage limits and expiry", p:"P0"},
+    {n:"Automatic cart-level offers", p:"P1", note:"BOGO, tiered, free shipping threshold"},
+    {n:"Campaign scheduling", p:"P1"},
+    {n:"Coupon performance report", p:"P2"}
+  ]},
+  {t:"Content & Merchandising", s:"Changing the storefront without a developer", c:[
+    {n:"Homepage banner and slot manager", p:"P0"},
+    {n:"Navigation menu manager", p:"P0"},
+    {n:"SEO fields per product and page", p:"P0"},
+    {n:"Static page editor", p:"P1"},
+    {n:"Collection curation and sort order", p:"P1"},
+    {n:"Blog and recipe editor", p:"P1"},
+    {n:"Announcement bar", p:"P2"}
+  ]},
+  {t:"Marketing & Lifecycle", s:"Bringing people back", c:[
+    {n:"Transactional message templates", p:"P0", note:"Order, shipping, delivery"},
+    {n:"Email, SMS and WhatsApp campaigns", p:"P1"},
+    {n:"Automation builder", p:"P1", note:"Abandoned cart, winback, review request, back in stock"},
+    {n:"Referral and loyalty configuration", p:"P2"},
+    {n:"Audience sync to ad platforms", p:"P2"},
+    {n:"UTM and attribution view", p:"P2"}
+  ]},
+  {t:"Support Desk", s:"Where customer questions land", c:[
+    {n:"Ticket inbox", p:"P1", note:"Email, WhatsApp, chat in one queue"},
+    {n:"Order context panel", p:"P1", note:"Agent sees the order without switching tabs"},
+    {n:"Assignment and SLA", p:"P1"},
+    {n:"Canned responses", p:"P2"},
+    {n:"CSAT capture", p:"P2"}
+  ]},
+  {t:"Reviews & UGC", s:"Moderating what customers say", c:[
+    {n:"Review approval queue", p:"P1"},
+    {n:"Reply to reviews", p:"P1"},
+    {n:"Photo moderation", p:"P2"},
+    {n:"Q&A moderation", p:"P2"}
+  ]},
+  {t:"Finance & Reporting", s:"What the business actually made", c:[
+    {n:"Sales dashboard", p:"P0", note:"Revenue, orders, AOV, units"},
+    {n:"Gateway settlement reconciliation", p:"P1"},
+    {n:"COD remittance tracking", p:"P1"},
+    {n:"GST reports", p:"P1", note:"GSTR-1 inputs and HSN summary"},
+    {n:"Refunds and credit note register", p:"P1"},
+    {n:"COGS and margin by SKU", p:"P2"},
+    {n:"Export to Tally or Zoho Books", p:"P2"}
+  ]},
+  {t:"Analytics & BI", s:"Understanding why, not just what", c:[
+    {n:"KPI dashboard", p:"P1"},
+    {n:"Conversion funnel", p:"P1", note:"View, add to cart, checkout, purchase"},
+    {n:"Product performance report", p:"P1"},
+    {n:"Retention and repeat-rate cohorts", p:"P2"},
+    {n:"Inventory turns and dead stock", p:"P2"},
+    {n:"Custom report builder", p:"P2"}
+  ]},
+  {t:"Compliance & Quality", s:"Food-specific, and not optional", c:[
+    {n:"FSSAI licence registry and renewal reminders", p:"P0"},
+    {n:"Certification document vault with expiry", p:"P0"},
+    {n:"Batch traceability", p:"P1", note:"Lot number to every order it shipped in"},
+    {n:"Customer complaint log", p:"P1"},
+    {n:"Product recall workflow", p:"P2", note:"Rare, but you want it before you need it"}
+  ]},
+  {t:"System & Configuration", s:"The settings nobody thinks about until they break", c:[
+    {n:"Store settings", p:"P0", note:"Currency, tax, units, business details"},
+    {n:"Payment gateway configuration", p:"P0"},
+    {n:"Shipping configuration", p:"P0"},
+    {n:"Email, SMS and WhatsApp provider setup", p:"P0"},
+    {n:"Background job monitor", p:"P1"},
+    {n:"Webhooks and API keys", p:"P1"},
+    {n:"Feature flags", p:"P2"},
+    {n:"Marketplace and quick-commerce sync", p:"P2", note:"Amazon, Flipkart, Blinkit, Zepto"}
+  ]}
+];
+
+const CORE = [
+  {t:"Shared Services", s:"One set of APIs and infrastructure behind both applications", c:[
+    {n:"Auth and session service", p:"P0"},
+    {n:"Catalog API", p:"P0"},
+    {n:"Order API", p:"P0"},
+    {n:"Inventory API", p:"P0"},
+    {n:"Payment service", p:"P0"},
+    {n:"Notification service", p:"P0", note:"Email, SMS, WhatsApp dispatch"},
+    {n:"Media storage and CDN", p:"P0"},
+    {n:"Search index", p:"P0"},
+    {n:"SSL across apex and subdomain", p:"P0"},
+    {n:"Automated backups and restore drill", p:"P0"},
+    {n:"Staging environment", p:"P0"},
+    {n:"Logging, monitoring and alerting", p:"P1"},
+    {n:"Event bus and outbound webhooks", p:"P1"},
+    {n:"Rate limiting and WAF", p:"P1"},
+    {n:"CI/CD pipeline", p:"P1"}
+  ]}
+];
+
+const totals = {P0:0, P1:0, P2:0};
+
+function renderBlocks(list, mount, tintClass, startAt){
+  list.forEach((b, i) => {
+    const sec = document.createElement("section");
+    sec.className = "block " + tintClass;
+    const head = document.createElement("div");
+    head.className = "bh";
+    head.innerHTML = '<span class="num">' + String(startAt + i).padStart(2,"0") + '</span><span class="bt"><h3></h3><p></p></span>';
+    head.querySelector("h3").textContent = b.t;
+    head.querySelector("p").textContent = b.s;
+    sec.appendChild(head);
+    const ul = document.createElement("ul");
+    ul.className = "tree";
+    b.c.forEach(n => {
+      totals[n.p]++;
+      const li = document.createElement("li");
+      const node = document.createElement("div");
+      node.className = "node";
+      node.dataset.p = n.p;
+      const pri = document.createElement("span");
+      pri.className = "pri pri-" + n.p;
+      pri.textContent = n.p;
+      const label = document.createElement("span");
+      label.className = "label";
+      const nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = n.n;
+      label.appendChild(nm);
+      if (n.note) {
+        const note = document.createElement("span");
+        note.className = "note";
+        note.textContent = n.note;
+        label.appendChild(note);
+      }
+      node.append(pri, label);
+      li.appendChild(node);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    mount.appendChild(sec);
+  });
+}
+
+const cols = document.getElementById("cols");
+
+const colA = document.createElement("div");
+colA.className = "col col-shop";
+colA.innerHTML = '<div class="colhead"><span class="host">protatvanutrition.com</span><h2>Storefront</h2><p>Everything a customer touches. One job: find the product, trust it, buy it.</p></div>';
+renderBlocks(STORE, colA, "col-shop", 1);
+cols.appendChild(colA);
+
+const colB = document.createElement("div");
+colB.className = "col col-ops";
+colB.innerHTML = '<div class="colhead"><span class="host">console.protatvanutrition.com</span><h2>Internal Console</h2><p>Everything your team touches. Running catalogue, stock, orders, money and customers.</p></div>';
+renderBlocks(CONSOLE, colB, "col-ops", 1);
+cols.appendChild(colB);
+
+const coreMount = document.getElementById("core");
+const coreWrap = document.createElement("div");
+coreWrap.className = "col col-core";
+coreWrap.style.marginTop = "16px";
+coreWrap.innerHTML = '<div class="colhead"><span class="host">shared platform</span><h2>Core Services</h2><p>Built once, consumed by both. If the console is a separate app, these stop being incidental and become the actual product.</p></div>';
+renderBlocks(CORE, coreWrap, "col-core", 1);
+coreMount.appendChild(coreWrap);
+
+document.getElementById("n-P0").textContent = totals.P0;
+document.getElementById("n-P1").textContent = totals.P1;
+document.getElementById("n-P2").textContent = totals.P2;
+document.getElementById("n-all").textContent = totals.P0 + totals.P1 + totals.P2;
+
+const active = new Set(["P0","P1","P2"]);
+const chips = [...document.querySelectorAll(".chip")];
+function apply(){
+  document.querySelectorAll(".node").forEach(n => {
+    n.closest("li").hidden = !active.has(n.dataset.p);
+  });
+  document.querySelectorAll(".block").forEach(b => {
+    b.classList.toggle("empty", !b.querySelector("li:not([hidden])"));
+  });
+  chips.forEach(c => {
+    const f = c.dataset.f;
+    c.setAttribute("aria-pressed", f === "all" ? active.size === 3 : active.has(f));
+  });
+}
+chips.forEach(c => c.addEventListener("click", () => {
+  const f = c.dataset.f;
+  if (f === "all") { active.clear(); ["P0","P1","P2"].forEach(k => active.add(k)); }
+  else if (active.has(f)) { if (active.size > 1) active.delete(f); }
+  else { active.add(f); }
+  apply();
+}));
+apply();
+</script>

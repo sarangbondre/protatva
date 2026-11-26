@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+postgres-data
+redis-data
+caddy-data
+caddy-config
+.git
+.env
+.env.local
+research
+*.html

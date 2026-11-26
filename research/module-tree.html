@@ -1,0 +1,437 @@
+<title>Protatva Module Tree</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a full-width spec sheet — fixed facts bar, then one card per capability block, each holding an indented connector tree. */
+:root{
+  --bg:#F6F8F5; --surface:#FFFFFF; --surface-2:#EFF3EE;
+  --ink:#141C17; --muted:#5C6A61; --line:#DCE3DC;
+  --accent:#0E6B52; --accent-soft:#E2F0E9;
+  --partial:#A96A12; --partial-soft:#F7EDDC;
+  --gap:#B83F37; --gap-soft:#F8E6E4;
+  --font-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1310; --surface:#151C17; --surface-2:#1B241D;
+  --ink:#E7EDE8; --muted:#90A096; --line:#263029;
+  --accent:#53C193; --accent-soft:#162E25;
+  --partial:#E0A445; --partial-soft:#2E2518;
+  --gap:#F07C72; --gap-soft:#301E1C;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E1310; --surface:#151C17; --surface-2:#1B241D;
+  --ink:#E7EDE8; --muted:#90A096; --line:#263029;
+  --accent:#53C193; --accent-soft:#162E25;
+  --partial:#E0A445; --partial-soft:#2E2518;
+  --gap:#F07C72; --gap-soft:#301E1C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+
+/* header */
+header{padding-block:40px 24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--font-display);font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:700;margin:0 0 12px;text-wrap:balance;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fact{font-family:var(--font-mono);font-size:11.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:5px 9px;color:var(--muted)}
+.fact b{color:var(--ink);font-weight:600}
+
+/* controls */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+.chip{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--muted)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.chip[data-f="in"][aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.chip[data-f="partial"][aria-pressed="true"]{color:var(--partial);border-color:var(--partial);background:var(--partial-soft)}
+.chip[data-f="gap"][aria-pressed="true"]{color:var(--gap);border-color:var(--gap);background:var(--gap-soft)}
+.chip .n{font-weight:400;opacity:.75}
+.spacer{flex:1 1 auto;min-width:0}
+
+/* blocks */
+.blocks{display:grid;gap:14px;margin-top:22px}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.block.empty{display:none}
+.bh{display:flex;gap:12px;align-items:baseline;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.num{font-family:var(--font-mono);font-size:11px;color:var(--muted);flex:0 0 auto;padding-top:2px}
+.bt{flex:1 1 auto;min-width:0}
+.bt h2{font-family:var(--font-display);font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em}
+.bt p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.tally{display:flex;gap:5px;flex:0 0 auto;align-self:center}
+.tally span{font-family:var(--font-mono);font-size:10.5px;font-weight:600;border-radius:4px;padding:2px 6px}
+.tally .t-in{color:var(--accent);background:var(--accent-soft)}
+.tally .t-partial{color:var(--partial);background:var(--partial-soft)}
+.tally .t-gap{color:var(--gap);background:var(--gap-soft)}
+
+/* tree */
+ul.tree{list-style:none;margin:0;padding:10px 16px 14px 10px}
+ul.tree li{position:relative;padding-left:22px}
+ul.tree li::before{content:"";position:absolute;left:4px;top:0;bottom:0;border-left:1px solid var(--line)}
+ul.tree li:last-child::before{bottom:auto;height:16px}
+ul.tree li::after{content:"";position:absolute;left:4px;top:16px;width:12px;border-top:1px solid var(--line)}
+.node{display:flex;gap:9px;align-items:flex-start;padding:4px 0;min-width:0}
+.node.hide{display:none}
+.mark{flex:0 0 auto;font-family:var(--font-mono);font-size:10px;font-weight:600;line-height:1.6;width:17px;height:17px;border-radius:4px;display:grid;place-items:center;margin-top:2px}
+.m-in{color:var(--accent);background:var(--accent-soft)}
+.m-partial{color:var(--partial);background:var(--partial-soft)}
+.m-gap{color:var(--gap);background:var(--gap-soft)}
+.label{min-width:0}
+.label .nm{font-size:14px}
+.label .note{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.node.s-gap .nm{color:var(--muted)}
+
+/* legend + footer */
+.legend{display:grid;gap:8px;margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.legend h3{font-family:var(--font-display);font-size:14px;margin:0 0 2px}
+.legend div{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.legend .mark{margin-top:1px}
+footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 8px;max-width:72ch}
+@media (max-width:560px){
+  .bh{flex-wrap:wrap}
+  .tally{width:100%;order:3}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">RGB Design Studio proposal &middot; 22 Nov 2026</p>
+  <h1>Protatva eCommerce<br>Module Tree</h1>
+  <p class="lede">Every building block the proposal commits to, grouped by what it does for the business rather than by proposal section &mdash; plus the blocks an organic food D2C store normally needs that this scope does not cover.</p>
+  <div class="facts">
+    <span class="fact"><b>WordPress + WooCommerce</b></span>
+    <span class="fact">Elementor Pro</span>
+    <span class="fact">Razorpay</span>
+    <span class="fact">GA4</span>
+    <span class="fact"><b>&#8377;40,000</b> + GST</span>
+    <span class="fact"><b>15</b> business days</span>
+    <span class="fact">3 months support</span>
+    <span class="fact">15 pages</span>
+  </div>
+</header>
+
+<div class="bar" role="group" aria-label="Filter modules by scope">
+  <button class="chip" data-f="all" aria-pressed="true">All <span class="n" id="n-all"></span></button>
+  <button class="chip" data-f="in" aria-pressed="true"><span class="dot"></span>In scope <span class="n" id="n-in"></span></button>
+  <button class="chip" data-f="partial" aria-pressed="true"><span class="dot"></span>Partial <span class="n" id="n-partial"></span></button>
+  <button class="chip" data-f="gap" aria-pressed="true"><span class="dot"></span>Not in scope <span class="n" id="n-gap"></span></button>
+  <span class="spacer"></span>
+</div>
+
+<div class="blocks" id="blocks"></div>
+
+<div class="legend">
+  <h3>How to read it</h3>
+  <div><span class="mark m-in">&#10003;</span><span><b>In scope</b> &mdash; written into the proposal, covered by the &#8377;40,000.</span></div>
+  <div><span class="mark m-partial">~</span><span><b>Partial</b> &mdash; the proposal implies it or says &ldquo;basic&rdquo;, so it exists but is not specified. Pin these down in the planning phase before Phase 1 closes.</span></div>
+  <div><span class="mark m-gap">&#215;</span><span><b>Not in scope</b> &mdash; either explicitly excluded in section 11, or never mentioned. These are the ones to decide on: build now, phase 2, or live without.</span></div>
+</div>
+
+<footer>
+  <p><b>Source:</b> &ldquo;Proposal &mdash; Protatva&rdquo;, RGB Design Studio, 22 Nov 2026. Scope sections A&ndash;E, technology table, post-launch support list, client responsibilities and exclusions.</p>
+  <p><b>Note:</b> the proposal describes Protatva as &ldquo;an organic food brand focused on offering quality organic and natural food products&rdquo;. Food-specific blocks (FSSAI licence display, organic certification, batch and expiry, perishable logistics) are flagged on that basis.</p>
+</footer>
+</div>
+
+<script>
+const BLOCKS = [
+  {t:"Storefront & Content", s:"The 15 pages, the design system and how people move through them", c:[
+    {n:"Custom design aligned to brand identity", st:"in"},
+    {n:"Responsive layouts — mobile, tablet, desktop", st:"in"},
+    {n:"Typography, colour and visual styling system", st:"in"},
+    {n:"Navigation and shopping journey", st:"in"},
+    {n:"Product-focused layouts and CTA elements", st:"in"},
+    {n:"Home", st:"in"},
+    {n:"About Us", st:"in"},
+    {n:"Our Story / Our Philosophy", st:"in"},
+    {n:"Blog / Articles", st:"in"},
+    {n:"Contact Us", st:"in"},
+    {n:"Campaign and landing pages", st:"gap", note:"Needed the moment you run paid traffic, which is itself excluded"},
+    {n:"Multi-language / regional content", st:"gap"}
+  ]},
+  {t:"Product Catalog", s:"Everything that describes what you sell", c:[
+    {n:"Product listing and category management", st:"in"},
+    {n:"Shop / All Products page", st:"in"},
+    {n:"Product category pages", st:"in"},
+    {n:"Individual product detail pages", st:"in"},
+    {n:"Product images, descriptions, pricing", st:"in", note:"Images and copy supplied by you — see Content Production"},
+    {n:"SKU setup", st:"in"},
+    {n:"Product variations", st:"in", note:"“wherever applicable” — define pack sizes and weights before build"},
+    {n:"Search and filters", st:"gap", note:"Never mentioned. Essential past ~30 SKUs"},
+    {n:"Bundles, combos, gift packs", st:"gap"},
+    {n:"Nutritional panel and ingredient data", st:"gap", note:"Food category expectation"},
+    {n:"Certification and lab-report display", st:"gap", note:"Organic cert is the whole trust argument"},
+    {n:"Batch, lot and expiry tracking", st:"gap", note:"Hard requirement for packaged food"}
+  ]},
+  {t:"Cart & Checkout", s:"Where the money is won or lost", c:[
+    {n:"Shopping cart", st:"in"},
+    {n:"Checkout flow", st:"in"},
+    {n:"Cart page", st:"in"},
+    {n:"Checkout page", st:"in"},
+    {n:"Coupon and discount functionality", st:"in"},
+    {n:"Guest checkout", st:"partial", note:"WooCommerce default — confirm it stays on"},
+    {n:"Cash on delivery", st:"partial", note:"Not named. Decide early; it changes your RTO exposure"},
+    {n:"Pincode serviceability check", st:"gap"},
+    {n:"Abandoned cart recovery", st:"gap", note:"Usually the highest-ROI thing missing from a first build"},
+    {n:"Cart upsell and cross-sell", st:"gap"}
+  ]},
+  {t:"Payments", s:"Collecting and returning money", c:[
+    {n:"Payment gateway integration", st:"in", note:"Razorpay or equivalent"},
+    {n:"Secure online payment options", st:"in"},
+    {n:"Gateway account and documentation", st:"in", note:"Your responsibility to provide"},
+    {n:"UPI, cards, netbanking, wallets", st:"partial", note:"Comes via the gateway, not separately configured"},
+    {n:"Transaction fees", st:"gap", note:"Explicitly excluded — payable by you directly"},
+    {n:"GST-compliant invoicing", st:"gap"},
+    {n:"Refund processing workflow", st:"gap", note:"Refund policy page exists; the mechanism does not"}
+  ]},
+  {t:"Order Management", s:"What happens after Pay Now", c:[
+    {n:"Order management dashboard", st:"in"},
+    {n:"Order confirmation email notifications", st:"in"},
+    {n:"Backend guidance for order management", st:"in", note:"Part of the 3-month support"},
+    {n:"Order status updates to customer", st:"gap"},
+    {n:"Cancellation handling", st:"gap"},
+    {n:"Returns / RMA workflow", st:"gap", note:"Policy page only, no process"}
+  ]},
+  {t:"Inventory Management", s:"Knowing what you actually have", c:[
+    {n:"Basic inventory and stock management", st:"in", note:"The proposal's own word is “basic”"},
+    {n:"Low-stock alerts", st:"gap"},
+    {n:"Batch and expiry management", st:"gap"},
+    {n:"Multi-warehouse / multi-location", st:"gap"},
+    {n:"Purchase orders and supplier management", st:"gap"},
+    {n:"Stock sync to marketplaces", st:"gap"}
+  ]},
+  {t:"Customer Accounts", s:"The logged-in relationship", c:[
+    {n:"Customer registration and login", st:"in"},
+    {n:"My Account page", st:"in"},
+    {n:"Order history", st:"partial", note:"Implied by My Account, not specified"},
+    {n:"Saved addresses", st:"partial"},
+    {n:"Wishlist", st:"gap"},
+    {n:"Subscriptions and repeat orders", st:"gap", note:"The single biggest retention lever for consumable food"},
+    {n:"Loyalty and referral", st:"gap"}
+  ]},
+  {t:"Shipping & Fulfilment", s:"Getting the box to the door", c:[
+    {n:"Shipping and delivery configuration", st:"in"},
+    {n:"Shipping & Delivery Policy page", st:"in"},
+    {n:"Shipping information", st:"in", note:"Content supplied by you"},
+    {n:"Zone and weight-based rate rules", st:"partial", note:"Covered by “configuration”; confirm the rule set"},
+    {n:"Courier aggregator integration", st:"gap", note:"Shiprocket, Delhivery or similar"},
+    {n:"Live shipment tracking", st:"gap"},
+    {n:"Perishable / cold-chain handling", st:"gap"}
+  ]},
+  {t:"Communications & Notifications", s:"Messages the system sends on its own", c:[
+    {n:"Order confirmation emails", st:"in"},
+    {n:"WhatsApp contact integration", st:"in"},
+    {n:"WhatsApp click-to-chat", st:"in"},
+    {n:"Transactional SMS", st:"gap"},
+    {n:"WhatsApp Business API flows", st:"gap", note:"Automated order and delivery updates"},
+    {n:"Email marketing / newsletter", st:"gap"},
+    {n:"Post-delivery review requests", st:"gap"}
+  ]},
+  {t:"Marketing & SEO", s:"Being found, and being chosen", c:[
+    {n:"SEO-friendly site structure and URLs", st:"in"},
+    {n:"Meta titles and descriptions for key pages", st:"in"},
+    {n:"Heading structure (H1, H2, H3)", st:"in"},
+    {n:"Image alt text optimisation", st:"in"},
+    {n:"Basic keyword placement", st:"in"},
+    {n:"XML sitemap", st:"in"},
+    {n:"Robots.txt", st:"in"},
+    {n:"SEO-friendly product and category URLs", st:"in"},
+    {n:"Basic internal linking", st:"in"},
+    {n:"Basic technical SEO checks", st:"in"},
+    {n:"Ongoing SEO", st:"gap", note:"Explicitly excluded — foundational on-page only"},
+    {n:"Paid advertising", st:"gap", note:"Explicitly excluded"},
+    {n:"Social media marketing", st:"gap", note:"Explicitly excluded"},
+    {n:"Product reviews and ratings", st:"gap", note:"Social proof carries a premium food brand"},
+    {n:"Affiliate and influencer tracking", st:"gap"}
+  ]},
+  {t:"Analytics & Tracking", s:"Knowing whether any of it worked", c:[
+    {n:"Google Analytics 4 integration", st:"in"},
+    {n:"Google Search Console setup", st:"in"},
+    {n:"Ecommerce event tracking", st:"partial", note:"GA4 is installed; purchase/add-to-cart events need explicit setup"},
+    {n:"Meta Pixel / Conversions API", st:"gap"},
+    {n:"Heatmaps and session recording", st:"gap"},
+    {n:"Business reporting dashboard", st:"gap"}
+  ]},
+  {t:"Trust, Legal & Compliance", s:"The pages and marks that let people buy food from a new brand", c:[
+    {n:"Privacy Policy", st:"in"},
+    {n:"Terms & Conditions", st:"in"},
+    {n:"Shipping & Delivery Policy", st:"in"},
+    {n:"Return & Refund Policy", st:"in"},
+    {n:"Policy content", st:"in", note:"Drafted by you, not the agency"},
+    {n:"FSSAI licence number display", st:"gap", note:"Mandatory for selling food online in India"},
+    {n:"Organic certification marks", st:"gap", note:"Jaivik Bharat / India Organic / NPOP"},
+    {n:"Cookie consent banner", st:"gap"},
+    {n:"Accessibility conformance", st:"gap"}
+  ]},
+  {t:"Security & Infrastructure", s:"What the site runs on", c:[
+    {n:"Basic website security configuration", st:"in"},
+    {n:"Domain configuration and DNS setup", st:"in"},
+    {n:"SSL certificate", st:"partial", note:"Usually from the host; confirm who installs it"},
+    {n:"Website performance monitoring", st:"partial", note:"“Guidance” only, during the 3-month support"},
+    {n:"Web hosting", st:"gap", note:"Excluded — billed separately"},
+    {n:"Domain registration and renewal", st:"gap", note:"Excluded — you already own the domain"},
+    {n:"Backups and disaster recovery", st:"gap"},
+    {n:"Staging environment", st:"gap"},
+    {n:"CDN and caching layer", st:"gap"}
+  ]},
+  {t:"Integrations", s:"Third-party systems wired in", c:[
+    {n:"Payment gateway (Razorpay or equivalent)", st:"in"},
+    {n:"Google Analytics 4", st:"in"},
+    {n:"Google Search Console", st:"in"},
+    {n:"Google Maps", st:"in", note:"“if required”"},
+    {n:"WhatsApp click-to-chat", st:"in"},
+    {n:"Logistics / courier aggregator", st:"gap"},
+    {n:"Accounting or ERP (Tally, Zoho)", st:"gap"},
+    {n:"Marketplace sync (Amazon, Flipkart)", st:"gap"},
+    {n:"Quick commerce (Blinkit, Zepto, Instamart)", st:"gap"},
+    {n:"CRM / customer data platform", st:"gap"},
+    {n:"Any further paid integration", st:"gap", note:"Explicitly chargeable beyond agreed scope"}
+  ]},
+  {t:"Customer Success & Support", s:"How a buyer reaches a human", c:[
+    {n:"Contact Us page", st:"in"},
+    {n:"WhatsApp contact channel", st:"in"},
+    {n:"Helpdesk / ticketing", st:"gap"},
+    {n:"Live chat", st:"gap"},
+    {n:"FAQ / knowledge base", st:"gap", note:"Not in the 15-page list"},
+    {n:"Feedback and NPS capture", st:"gap"}
+  ]},
+  {t:"Content Production", s:"Who makes the words and pictures", c:[
+    {n:"Logo and brand identity assets", st:"in", note:"Supplied by you"},
+    {n:"Product images and descriptions", st:"in", note:"Supplied by you"},
+    {n:"Pricing and category details", st:"in", note:"Supplied by you"},
+    {n:"About Us and brand story content", st:"in", note:"Supplied by you"},
+    {n:"Business contact info and social links", st:"in", note:"Supplied by you"},
+    {n:"Product photography", st:"gap", note:"Explicitly excluded"},
+    {n:"Professional copywriting", st:"gap", note:"Explicitly excluded"},
+    {n:"Product video production", st:"gap", note:"Explicitly excluded"},
+    {n:"Extensive content updates after launch", st:"gap", note:"Quoted separately"}
+  ]},
+  {t:"Post-Launch Support", s:"Three months from go-live, included", c:[
+    {n:"Technical troubleshooting and bug fixing", st:"in"},
+    {n:"Website functionality assistance", st:"in"},
+    {n:"Minor layout and content corrections", st:"in"},
+    {n:"WooCommerce configuration assistance", st:"in"},
+    {n:"Payment and checkout issue support", st:"in"},
+    {n:"Plugin compatibility assistance", st:"in"},
+    {n:"Performance monitoring and optimisation guidance", st:"in"},
+    {n:"Backend guidance for product and order management", st:"in"},
+    {n:"New features and major design changes", st:"gap", note:"Quoted separately"},
+    {n:"Support beyond month three", st:"gap", note:"No AMC in the proposal"}
+  ]},
+  {t:"Project Governance", s:"Commercials, phases and handover", c:[
+    {n:"Phase 1 — Requirement gathering & planning (2 days)", st:"in"},
+    {n:"Phase 2 — UI/UX design & homepage (4 days)", st:"in"},
+    {n:"Phase 3 — Inner pages & WooCommerce (5 days)", st:"in"},
+    {n:"Phase 4 — Integrations, SEO & content (2 days)", st:"in"},
+    {n:"Phase 5 — Testing, revisions & launch (2 days)", st:"in"},
+    {n:"50% advance — ₹20,000 on confirmation", st:"in"},
+    {n:"30% — ₹12,000 on design & development approval", st:"in"},
+    {n:"20% — ₹8,000 before launch and handover", st:"in"},
+    {n:"Admin access and ownership credentials", st:"in", note:"Released on final payment"},
+    {n:"Premium plugin licence renewals", st:"gap", note:"Subject to licensing terms — a recurring cost to budget"}
+  ]}
+];
+
+const MARK = {in:"✓", partial:"~", gap:"×"};
+const root = document.getElementById("blocks");
+const totals = {in:0, partial:0, gap:0};
+
+BLOCKS.forEach((b, i) => {
+  const tally = {in:0, partial:0, gap:0};
+  b.c.forEach(n => { tally[n.st]++; totals[n.st]++; });
+
+  const sec = document.createElement("section");
+  sec.className = "block";
+
+  const head = document.createElement("div");
+  head.className = "bh";
+  head.innerHTML =
+    '<span class="num">' + String(i + 1).padStart(2, "0") + '</span>' +
+    '<span class="bt"><h2></h2><p></p></span>' +
+    '<span class="tally">' +
+      (tally.in ? '<span class="t-in">' + tally.in + ' in</span>' : '') +
+      (tally.partial ? '<span class="t-partial">' + tally.partial + ' partial</span>' : '') +
+      (tally.gap ? '<span class="t-gap">' + tally.gap + ' gap</span>' : '') +
+    '</span>';
+  head.querySelector("h2").textContent = b.t;
+  head.querySelector("p").textContent = b.s;
+  sec.appendChild(head);
+
+  const ul = document.createElement("ul");
+  ul.className = "tree";
+  b.c.forEach(n => {
+    const li = document.createElement("li");
+    const node = document.createElement("div");
+    node.className = "node s-" + n.st;
+    node.dataset.st = n.st;
+    const mark = document.createElement("span");
+    mark.className = "mark m-" + n.st;
+    mark.textContent = MARK[n.st];
+    mark.setAttribute("aria-label", n.st === "in" ? "In scope" : n.st === "partial" ? "Partial" : "Not in scope");
+    const label = document.createElement("span");
+    label.className = "label";
+    const nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = n.n;
+    label.appendChild(nm);
+    if (n.note) {
+      const note = document.createElement("span");
+      note.className = "note";
+      note.textContent = n.note;
+      label.appendChild(note);
+    }
+    node.append(mark, label);
+    li.appendChild(node);
+    ul.appendChild(li);
+  });
+  sec.appendChild(ul);
+  root.appendChild(sec);
+});
+
+document.getElementById("n-in").textContent = totals.in;
+document.getElementById("n-partial").textContent = totals.partial;
+document.getElementById("n-gap").textContent = totals.gap;
+document.getElementById("n-all").textContent = totals.in + totals.partial + totals.gap;
+
+const active = new Set(["in", "partial", "gap"]);
+const chips = [...document.querySelectorAll(".chip")];
+
+function apply() {
+  document.querySelectorAll(".node").forEach(n => {
+    n.classList.toggle("hide", !active.has(n.dataset.st));
+    n.closest("li").hidden = !active.has(n.dataset.st);
+  });
+  document.querySelectorAll(".block").forEach(b => {
+    b.classList.toggle("empty", !b.querySelector("li:not([hidden])"));
+  });
+  chips.forEach(c => {
+    const f = c.dataset.f;
+    c.setAttribute("aria-pressed", f === "all" ? active.size === 3 : active.has(f));
+  });
+}
+
+chips.forEach(c => c.addEventListener("click", () => {
+  const f = c.dataset.f;
+  if (f === "all") {
+    active.clear();
+    ["in", "partial", "gap"].forEach(k => active.add(k));
+  } else if (active.has(f)) {
+    if (active.size > 1) active.delete(f);
+  } else {
+    active.add(f);
+  }
+  apply();
+}));
+
+apply();
+</script>

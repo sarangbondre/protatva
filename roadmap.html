@@ -1,0 +1,692 @@
+<title>Protatva Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a live build tracker — status rail, stack reference, then three trees of checkable modules. */
+:root{
+  --bg:#F6F8F5; --surface:#FFFFFF; --surface-2:#EFF3EE; --surface-3:#E6EDE6;
+  --ink:#141C17; --muted:#5C6A61; --faint:#8A978F; --line:#DCE3DC;
+  --shop:#0E6B52; --shop-soft:#E2F0E9;
+  --ops:#2F5C96; --ops-soft:#E4EBF5;
+  --core:#6B4E8C; --core-soft:#EDE6F3;
+  --done:#0E6B52; --done-soft:#DFEFE7;
+  --doing:#A96A12; --doing-soft:#F9EEDB;
+  --todo:#8A978F; --todo-soft:#E9EEEA;
+  --font-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1310; --surface:#151C17; --surface-2:#1B241D; --surface-3:#222C25;
+  --ink:#E7EDE8; --muted:#90A096; --faint:#6F7E75; --line:#263029;
+  --shop:#53C193; --shop-soft:#162E25;
+  --ops:#7FA9E0; --ops-soft:#16212F;
+  --core:#B294D4; --core-soft:#241B2E;
+  --done:#53C193; --done-soft:#14291F;
+  --doing:#E0A445; --doing-soft:#2C2416;
+  --todo:#6F7E75; --todo-soft:#1D2620;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E1310; --surface:#151C17; --surface-2:#1B241D; --surface-3:#222C25;
+  --ink:#E7EDE8; --muted:#90A096; --faint:#6F7E75; --line:#263029;
+  --shop:#53C193; --shop-soft:#162E25;
+  --ops:#7FA9E0; --ops-soft:#16212F;
+  --core:#B294D4; --core-soft:#241B2E;
+  --done:#53C193; --done-soft:#14291F;
+  --doing:#E0A445; --doing-soft:#2C2416;
+  --todo:#6F7E75; --todo-soft:#1D2620;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1340px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+
+header{padding-block:38px 20px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--font-display);font-size:clamp(28px,5vw,44px);line-height:1.04;font-weight:700;margin:0 0 10px;letter-spacing:-.022em;text-wrap:balance}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+.state{margin-top:14px;font-family:var(--font-mono);font-size:11.5px;color:var(--faint)}
+
+/* progress */
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:20px}
+.pcard{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--surface)}
+.pcard.active{border-color:var(--doing);background:var(--doing-soft)}
+.pcard .pl{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.pcard.active .pl{color:var(--doing)}
+.pcard .pn{font-family:var(--font-display);font-size:15px;font-weight:700;margin:5px 0 8px}
+.meter{height:5px;border-radius:3px;background:var(--surface-3);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--done);width:0;transition:width .3s}
+.pcard .pc{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:6px}
+
+/* stack */
+details.stack{margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+details.stack>summary{cursor:pointer;padding:13px 16px;font-family:var(--font-display);font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.stack>summary::-webkit-details-marker{display:none}
+details.stack>summary::after{content:"+";font-family:var(--font-mono);color:var(--muted)}
+details.stack[open]>summary::after{content:"\2212"}
+.stackbody{padding:0 16px 16px;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.srow:last-child{border-bottom:0}
+.srow dt{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);padding-top:2px}
+.srow dd{margin:0}
+.srow dd b{font-weight:600}
+.srow dd span{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.warn{margin-top:14px;padding:11px 13px;border:1px solid var(--line);border-left:3px solid var(--doing);border-radius:6px;font-size:13px;color:var(--muted);background:var(--surface-2)}
+.warn b{color:var(--ink)}
+@media (max-width:560px){.srow{grid-template-columns:1fr;gap:3px}}
+
+/* filter bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:11px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:20px}
+.chip{font-family:var(--font-mono);font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 11px;cursor:pointer}
+.chip:hover{border-color:var(--muted)}
+.chip:focus-visible{outline:2px solid var(--ops);outline-offset:2px}
+.chip[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.chip .n{font-weight:400;opacity:.7}
+.sep{width:1px;height:18px;background:var(--line);margin:0 3px}
+
+/* columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;align-items:start}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}}
+.col{min-width:0;display:grid;gap:11px;align-content:start}
+.col-shop{--tint:var(--shop);--tint-soft:var(--shop-soft)}
+.col-ops{--tint:var(--ops);--tint-soft:var(--ops-soft)}
+.col-core{--tint:var(--core);--tint-soft:var(--core-soft)}
+.colhead{border:1px solid var(--line);border-top:3px solid var(--tint);border-radius:10px;padding:15px;background:var(--surface)}
+.colhead .host{font-family:var(--font-mono);font-size:11.5px;color:var(--tint);background:var(--tint-soft);border-radius:4px;padding:4px 8px;display:inline-block;margin-bottom:8px;word-break:break-all}
+.colhead h2{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0 0 5px;letter-spacing:-.015em}
+.colhead p{margin:0;font-size:13px;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.block.empty{display:none}
+.bh{display:flex;gap:9px;align-items:center;padding:11px 13px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.bh .num{font-family:var(--font-mono);font-size:10.5px;color:var(--tint);font-weight:600}
+.bh h3{font-family:var(--font-display);font-size:15px;font-weight:700;margin:0;flex:1 1 auto;min-width:0;letter-spacing:-.01em}
+.bh .bc{font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
+ul.tree{list-style:none;margin:0;padding:7px 12px 11px 7px}
+ul.tree li{position:relative;padding-left:19px}
+ul.tree li::before{content:"";position:absolute;left:3px;top:0;bottom:0;border-left:1px solid var(--line)}
+ul.tree li:last-child::before{bottom:auto;height:16px}
+ul.tree li::after{content:"";position:absolute;left:3px;top:16px;width:10px;border-top:1px solid var(--line)}
+
+.node{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:4px 4px 4px 0;font:inherit;color:inherit;cursor:pointer;border-radius:5px;min-width:0}
+.node:hover{background:var(--surface-2)}
+.node:focus-visible{outline:2px solid var(--ops);outline-offset:1px}
+.node[disabled]{cursor:default}
+.node[disabled]:hover{background:none}
+.box{flex:0 0 auto;width:15px;height:15px;border-radius:4px;border:1.5px solid var(--todo);margin-top:2px;display:grid;place-items:center;font-size:10px;font-family:var(--font-mono);line-height:1}
+.s-done .box{background:var(--done);border-color:var(--done);color:var(--bg)}
+.s-doing .box{border-color:var(--doing);background:var(--doing-soft);color:var(--doing)}
+.body{min-width:0;flex:1 1 auto}
+.nm{font-size:13.5px}
+.s-done .nm{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.s-doing .nm{font-weight:600}
+.note{display:block;font-size:11.5px;color:var(--faint);margin-top:1px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-family:var(--font-mono);font-size:9.5px;padding:2px 5px;border-radius:3px;background:var(--surface-3);color:var(--muted)}
+.ph{flex:0 0 auto;font-family:var(--font-mono);font-size:9.5px;font-weight:600;padding:3px 5px;border-radius:3px;margin-top:2px;background:var(--surface-3);color:var(--muted)}
+.ph-P0{background:var(--doing-soft);color:var(--doing)}
+
+.legend{margin-top:24px;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;color:var(--muted)}
+.legend h3{font-family:var(--font-display);font-size:14px;margin:0 0 8px;color:var(--ink)}
+.legend p{margin:0 0 6px}
+footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Protatva &middot; organic food D2C &middot; in-house build</p>
+  <h1>Build roadmap</h1>
+  <p class="lede">Two applications, one modular event-driven backend, built in phases. Click any module to move it between <b>to&nbsp;do</b>, <b>in&nbsp;progress</b> and <b>done</b> &mdash; progress is saved and shared, so this page stays the single record of what exists.</p>
+  <p class="state" id="state">Connecting&hellip;</p>
+  <div class="prog" id="prog"></div>
+</header>
+
+<details class="stack">
+  <summary>Technology &mdash; what we are using, and where</summary>
+  <div class="stackbody">
+    <dl id="stacklist" style="margin:0"></dl>
+    <p class="warn"><b>Event convention.</b> <span style="font-family:var(--font-mono);font-size:12px">domain.entity.verb</span>, past tense &mdash; <span style="font-family:var(--font-mono);font-size:12px">waitlist.signup.created</span>, <span style="font-family:var(--font-mono);font-size:12px">order.placed</span>, <span style="font-family:var(--font-mono);font-size:12px">inventory.batch.expiring</span>. Every event is written to the outbox table in the same transaction as the state change, then relayed. A module never reads another module's tables &mdash; it subscribes to its events or calls its published interface. That rule is what keeps extraction into separate services a later option rather than a rewrite.</p>
+    <p class="warn"><b>What cannot be in-house.</b> Payments (RBI-licensed aggregator), SMS and WhatsApp (carrier and Meta BSP), bulk email deliverability, and courier pickup all require a licensed third party. These stay as thin adapter modules behind your own interfaces &mdash; the logic and the data remain yours, only the pipe is rented.</p>
+  </div>
+</details>
+
+<div class="bar" role="group" aria-label="Filter the roadmap">
+  <button class="chip" data-k="ph" data-v="all" aria-pressed="true">All phases</button>
+  <button class="chip" data-k="ph" data-v="P0" aria-pressed="false">P0 <span class="n" id="c-P0"></span></button>
+  <button class="chip" data-k="ph" data-v="P1" aria-pressed="false">P1 <span class="n" id="c-P1"></span></button>
+  <button class="chip" data-k="ph" data-v="P2" aria-pressed="false">P2 <span class="n" id="c-P2"></span></button>
+  <button class="chip" data-k="ph" data-v="P3" aria-pressed="false">P3 <span class="n" id="c-P3"></span></button>
+  <span class="sep"></span>
+  <button class="chip" data-k="st" data-v="all" aria-pressed="true">Any status</button>
+  <button class="chip" data-k="st" data-v="doing" aria-pressed="false">In progress</button>
+  <button class="chip" data-k="st" data-v="todo" aria-pressed="false">Not started</button>
+  <button class="chip" data-k="st" data-v="done" aria-pressed="false">Done</button>
+</div>
+
+<div class="cols" id="cols"></div>
+<div id="corewrap"></div>
+
+<div class="legend">
+  <h3>Phases</h3>
+  <p><b>P0 &mdash; Brand &amp; waitlist.</b> The face of the brand plus email and phone capture, built on the real architecture rather than a throwaway page. Four backend modules prove every seam: separate frontends, a modular API, the outbox and one live event.</p>
+  <p><b>P1 &mdash; Commerce MVP.</b> The buy path and the console screens needed to fulfil an order by hand.</p>
+  <p><b>P2 &mdash; Operations depth.</b> Batch and expiry, FEFO, logistics, returns, finance, compliance. The part that makes a food business run.</p>
+  <p><b>P3 &mdash; Growth.</b> Subscriptions, loyalty, lifecycle marketing, BI, multi-channel.</p>
+</div>
+
+<footer>
+  <p>Built from the RGB Design Studio proposal of 22 Nov 2026, expanded for an in-house modular event-driven build. Status is stored per module and shared with anyone who can open this page.</p>
+</footer>
+</div>
+
+<script>
+const STACK = [
+  ["Monorepo","pnpm workspaces + Turborepo","apps/storefront, apps/console, apps/api, apps/worker, packages/contracts, packages/events, packages/ui"],
+  ["Storefront","Next.js 15 (App Router) + React 19 + TypeScript + Tailwind","Server rendering and ISR, because organic search is the cheapest channel you have"],
+  ["Console","React + Vite + TypeScript, TanStack Router and Query","Internal SPA on the subdomain; no SEO requirement, much faster builds"],
+  ["API","NestJS (TypeScript), REST with OpenAPI 3.1","Modules, providers and DI are the modular boundary, in the framework rather than in convention"],
+  ["Contracts","Zod schemas in packages/contracts, generated typed client","One definition consumed by both frontends and the API"],
+  ["Database","PostgreSQL 16 + Drizzle ORM, one schema per module","catalog.*, orders.*, inventory.* — the module boundary enforced at the database level"],
+  ["Events","Transactional outbox table, relayed to Redis Streams via BullMQ","No lost events, no Kafka to operate at twenty orders a day"],
+  ["Event catalog","packages/events — versioned Zod payload schemas","Producers and consumers compile against the same contract"],
+  ["Workers","Node + BullMQ in apps/worker","Every event handler, retries and dead-letter queue"],
+  ["Cache &amp; queue","Redis 7","Queues, sessions, rate limiting"],
+  ["Search","Postgres full-text first, Meilisearch when it stops being enough","Self-hosted at both stages"],
+  ["Media","MinIO (S3-compatible, self-hosted) + sharp","Swappable for R2 behind the same interface"],
+  ["Auth","Own identity module","Phone OTP for customers, argon2 + TOTP for staff, JWT in httpOnly cookies, RBAC per module"],
+  ["Infrastructure","Docker Compose on a Hetzner or DigitalOcean VPS, Caddy for auto-TLS","Caddy terminates both the apex and the console subdomain"],
+  ["CI/CD","GitHub Actions","Build, test, image, deploy"],
+  ["Observability","OpenTelemetry into Grafana, Loki, Tempo, Prometheus; Sentry for errors","Self-hosted, same box to start"]
+];
+
+const STORE = [
+  {t:"Brand & Vision", s:"The face of the brand", c:[
+    {n:"Home — vision, values, promise", p:"P0", k:["Next.js","Tailwind"]},
+    {n:"Our Story / Philosophy", p:"P0", k:["Next.js"]},
+    {n:"Product teaser — what is coming", p:"P0", k:["Next.js"]},
+    {n:"Sourcing and farmer story", p:"P1", k:["Next.js"]},
+    {n:"Blog and recipes", p:"P1", k:["Next.js","MDX"]}
+  ]},
+  {t:"Waitlist Capture", s:"The only thing P0 has to do well", c:[
+    {n:"Waitlist form — name, email, phone", p:"P0", k:["React Hook Form","Zod"]},
+    {n:"Phone OTP verification", p:"P0", k:["identity","MSG91"], note:"Stops junk entries and warms the number for launch"},
+    {n:"Double opt-in confirmation", p:"P0", k:["notifications"]},
+    {n:"Thank-you state and share prompt", p:"P0", k:["Next.js"]},
+    {n:"Referral position in queue", p:"P3", k:["waitlist"]}
+  ]},
+  {t:"Discovery & Navigation", s:"How someone finds the right product", c:[
+    {n:"Global navigation and category menu", p:"P1", k:["Next.js"]},
+    {n:"Category and collection pages", p:"P1", k:["Next.js","catalog"]},
+    {n:"Product search with autocomplete", p:"P1", k:["Postgres FTS"], note:"Meilisearch at P2"},
+    {n:"Filters and sort", p:"P1", k:["catalog"]},
+    {n:"Breadcrumbs", p:"P1", k:["Next.js"]},
+    {n:"Curated collections", p:"P2", k:["catalog"]},
+    {n:"Recommendations", p:"P3", k:["events","worker"]}
+  ]},
+  {t:"Product Page", s:"The page that does the convincing", c:[
+    {n:"Image gallery with zoom", p:"P1", k:["Next.js","MinIO","sharp"]},
+    {n:"Variant selector — pack size, weight", p:"P1", k:["catalog"]},
+    {n:"Price, MRP and savings", p:"P1", k:["catalog"]},
+    {n:"Nutritional panel and ingredients", p:"P1", k:["catalog"]},
+    {n:"Certification marks and lab reports", p:"P1", k:["compliance","MinIO"]},
+    {n:"Stock status", p:"P1", k:["inventory"]},
+    {n:"Add to cart", p:"P1", k:["cart"]},
+    {n:"Delivery estimate by pincode", p:"P1", k:["shipping"]},
+    {n:"Reviews and ratings", p:"P2", k:["reviews"]},
+    {n:"Subscribe and save", p:"P3", k:["subscriptions"]},
+    {n:"Bundles and combos", p:"P2", k:["catalog"]}
+  ]},
+  {t:"Cart & Checkout", s:"The conversion path", c:[
+    {n:"Cart drawer and cart page", p:"P1", k:["cart"]},
+    {n:"Coupon entry", p:"P1", k:["promotions"]},
+    {n:"Address capture and address book", p:"P1", k:["customers"]},
+    {n:"Pincode serviceability", p:"P1", k:["shipping"]},
+    {n:"Shipping method selection", p:"P1", k:["shipping"]},
+    {n:"Payments — UPI, cards, netbanking", p:"P1", k:["payments","Razorpay"]},
+    {n:"Cash on delivery", p:"P1", k:["payments","orders"]},
+    {n:"GST breakup in order summary", p:"P1", k:["orders"]},
+    {n:"Guest checkout", p:"P1", k:["cart"]},
+    {n:"Order confirmation page", p:"P1", k:["orders"]},
+    {n:"Abandoned cart capture", p:"P2", k:["events","worker"], note:"Fires cart.abandoned after a timeout"},
+    {n:"Free-shipping threshold nudge", p:"P2", k:["promotions"]}
+  ]},
+  {t:"Account & Retention", s:"The logged-in relationship", c:[
+    {n:"Phone OTP login", p:"P1", k:["identity","MSG91"]},
+    {n:"Profile and preferences", p:"P1", k:["customers"]},
+    {n:"Order history", p:"P1", k:["orders"]},
+    {n:"Order tracking", p:"P1", k:["shipping"]},
+    {n:"Saved addresses", p:"P1", k:["customers"]},
+    {n:"Reorder in one tap", p:"P2", k:["orders","cart"]},
+    {n:"Return and refund request", p:"P2", k:["returns"]},
+    {n:"Subscription self-management", p:"P3", k:["subscriptions"]},
+    {n:"Wishlist", p:"P3", k:["customers"]},
+    {n:"Loyalty and referral", p:"P3", k:["loyalty"]}
+  ]},
+  {t:"Trust & Compliance", s:"Why a stranger buys food from you", c:[
+    {n:"Privacy policy and terms", p:"P0", k:["Next.js"]},
+    {n:"Contact page", p:"P0", k:["Next.js"]},
+    {n:"FSSAI licence number display", p:"P0", k:["compliance"], note:"Legally required the moment you sell food"},
+    {n:"Certifications page", p:"P1", k:["compliance"]},
+    {n:"Shipping and returns policy", p:"P1", k:["Next.js"]},
+    {n:"Cookie consent", p:"P1", k:["Next.js"]},
+    {n:"FAQ", p:"P2", k:["Next.js"]}
+  ]},
+  {t:"Storefront Platform", s:"Non-functional, still launch-blocking", c:[
+    {n:"Mobile-first responsive build", p:"P0", k:["Tailwind"]},
+    {n:"SEO — meta, canonical, sitemap, robots", p:"P0", k:["Next.js"]},
+    {n:"GA4 base install", p:"P0", k:["GA4"]},
+    {n:"WhatsApp click-to-chat", p:"P0", k:["Next.js"]},
+    {n:"Structured data — Product, Review, FAQ", p:"P1", k:["Next.js","schema.org"]},
+    {n:"GA4 ecommerce events", p:"P1", k:["GA4"]},
+    {n:"Core Web Vitals and image CDN", p:"P1", k:["Next.js","sharp"]},
+    {n:"Meta Pixel and Conversions API", p:"P2", k:["worker"]},
+    {n:"Accessibility conformance", p:"P2", k:["Tailwind"]}
+  ]}
+];
+
+const CONSOLE = [
+  {t:"Identity & Access", s:"Who gets in, and to what", c:[
+    {n:"Staff login", p:"P0", k:["identity","argon2"]},
+    {n:"Roles and permissions", p:"P1", k:["identity","RBAC"]},
+    {n:"TOTP two-factor", p:"P1", k:["identity"]},
+    {n:"Session management", p:"P1", k:["identity","Redis"]},
+    {n:"Audit log", p:"P2", k:["events","worker"], note:"Built from the event stream, not bolted on"}
+  ]},
+  {t:"Waitlist Console", s:"The only P0 console screen", c:[
+    {n:"Leads list with search", p:"P0", k:["Vite","TanStack Query"]},
+    {n:"Lead detail and source", p:"P0", k:["waitlist"]},
+    {n:"CSV export", p:"P0", k:["waitlist"]},
+    {n:"Signup analytics", p:"P1", k:["waitlist"]},
+    {n:"Launch-day broadcast", p:"P1", k:["notifications","worker"]}
+  ]},
+  {t:"Catalog Management", s:"The product master", c:[
+    {n:"Product create, edit, archive", p:"P1", k:["catalog","Drizzle"]},
+    {n:"Variants, pack sizes, SKUs", p:"P1", k:["catalog"]},
+    {n:"Categories and collections", p:"P1", k:["catalog"]},
+    {n:"Pricing, MRP, GST rate and HSN", p:"P1", k:["catalog"]},
+    {n:"Media library", p:"P1", k:["media","MinIO"]},
+    {n:"Nutritional and ingredient data", p:"P1", k:["catalog"]},
+    {n:"Certification vault with expiry", p:"P1", k:["compliance","MinIO"]},
+    {n:"Publish scheduling", p:"P2", k:["catalog","worker"]},
+    {n:"Bulk import and export", p:"P2", k:["catalog"]},
+    {n:"Bundle builder", p:"P2", k:["catalog"]}
+  ]},
+  {t:"Inventory & Warehouse", s:"What you have, and how fresh", c:[
+    {n:"Stock levels per SKU", p:"P1", k:["inventory"]},
+    {n:"Stock adjustments with reasons", p:"P1", k:["inventory"]},
+    {n:"Batch / lot and expiry tracking", p:"P2", k:["inventory"], note:"inventory.batch.expiring drives the alerts"},
+    {n:"Low-stock and near-expiry alerts", p:"P2", k:["events","worker"]},
+    {n:"FEFO allocation", p:"P2", k:["inventory"]},
+    {n:"Purchase orders and goods receipt", p:"P2", k:["procurement"]},
+    {n:"Supplier master", p:"P2", k:["procurement"]},
+    {n:"Cycle counts", p:"P3", k:["inventory"]},
+    {n:"Multi-warehouse", p:"P3", k:["inventory"]}
+  ]},
+  {t:"Order Management", s:"Everything after Pay Now", c:[
+    {n:"Order list, search, filters", p:"P1", k:["orders"]},
+    {n:"Order detail and event timeline", p:"P1", k:["orders","events"]},
+    {n:"Status workflow", p:"P1", k:["orders"]},
+    {n:"Payment status and reconciliation", p:"P1", k:["payments"]},
+    {n:"GST invoice generation", p:"P1", k:["orders","billing"]},
+    {n:"Packing slip and label printing", p:"P1", k:["shipping"]},
+    {n:"Cancel and edit order", p:"P1", k:["orders"]},
+    {n:"COD verification queue", p:"P2", k:["orders","notifications"]},
+    {n:"Manual order creation", p:"P2", k:["orders"]},
+    {n:"Split and partial fulfilment", p:"P3", k:["orders"]}
+  ]},
+  {t:"Shipping & Logistics", s:"Getting the box out", c:[
+    {n:"Rate and zone rules", p:"P1", k:["shipping"]},
+    {n:"Pincode serviceability master", p:"P1", k:["shipping"]},
+    {n:"Courier aggregator integration", p:"P2", k:["shipping","Shiprocket"]},
+    {n:"AWB generation and manifest", p:"P2", k:["shipping"]},
+    {n:"Tracking sync to customer", p:"P2", k:["events","worker"]},
+    {n:"Pickup scheduling", p:"P2", k:["shipping"]},
+    {n:"NDR management", p:"P3", k:["shipping"]},
+    {n:"RTO reconciliation", p:"P3", k:["shipping","finance"]}
+  ]},
+  {t:"Returns & Refunds", s:"The unhappy path", c:[
+    {n:"Return request queue", p:"P2", k:["returns"]},
+    {n:"Approval workflow", p:"P2", k:["returns"]},
+    {n:"Refund initiation and status", p:"P2", k:["payments","Razorpay"]},
+    {n:"Reverse pickup", p:"P3", k:["shipping"]},
+    {n:"Credit notes", p:"P3", k:["billing"]}
+  ]},
+  {t:"Customers & CRM", s:"Who buys, and how often", c:[
+    {n:"Customer list and profile", p:"P1", k:["customers"]},
+    {n:"Order history per customer", p:"P1", k:["customers","orders"]},
+    {n:"Notes and tags", p:"P2", k:["customers"]},
+    {n:"LTV, AOV, order frequency", p:"P2", k:["analytics"]},
+    {n:"Segments and cohorts", p:"P3", k:["analytics"]}
+  ]},
+  {t:"Promotions & Pricing", s:"Discounting with control", c:[
+    {n:"Coupon builder", p:"P1", k:["promotions"]},
+    {n:"Usage limits and expiry", p:"P1", k:["promotions"]},
+    {n:"Automatic cart rules", p:"P2", k:["promotions"]},
+    {n:"Campaign scheduling", p:"P2", k:["promotions","worker"]},
+    {n:"Coupon performance", p:"P3", k:["analytics"]}
+  ]},
+  {t:"Content & Merchandising", s:"Changing the storefront without a deploy", c:[
+    {n:"Homepage banner and slot manager", p:"P1", k:["cms"]},
+    {n:"Navigation menu manager", p:"P1", k:["cms"]},
+    {n:"SEO fields per entity", p:"P1", k:["cms"]},
+    {n:"Static page editor", p:"P2", k:["cms"]},
+    {n:"Collection curation", p:"P2", k:["cms"]},
+    {n:"Blog and recipe editor", p:"P2", k:["cms"]}
+  ]},
+  {t:"Marketing & Lifecycle", s:"Bringing people back", c:[
+    {n:"Transactional message templates", p:"P0", k:["notifications"], note:"Waitlist welcome is the first one"},
+    {n:"Email, SMS and WhatsApp campaigns", p:"P2", k:["notifications","Gupshup"]},
+    {n:"Automation builder", p:"P3", k:["events","worker"]},
+    {n:"Referral and loyalty config", p:"P3", k:["loyalty"]},
+    {n:"Attribution view", p:"P3", k:["analytics"]}
+  ]},
+  {t:"Support Desk", s:"Where questions land", c:[
+    {n:"Ticket inbox", p:"P2", k:["support"]},
+    {n:"Order context panel", p:"P2", k:["support","orders"]},
+    {n:"Assignment and SLA", p:"P3", k:["support"]},
+    {n:"Canned responses", p:"P3", k:["support"]}
+  ]},
+  {t:"Reviews & UGC", s:"Moderating what customers say", c:[
+    {n:"Review approval queue", p:"P2", k:["reviews"]},
+    {n:"Reply to reviews", p:"P2", k:["reviews"]},
+    {n:"Photo moderation", p:"P3", k:["reviews","media"]}
+  ]},
+  {t:"Finance & Reporting", s:"What the business made", c:[
+    {n:"Sales dashboard", p:"P1", k:["analytics"]},
+    {n:"Gateway settlement reconciliation", p:"P2", k:["finance","Razorpay"]},
+    {n:"COD remittance tracking", p:"P2", k:["finance"]},
+    {n:"GST reports — GSTR-1, HSN summary", p:"P2", k:["billing"]},
+    {n:"Refund and credit note register", p:"P2", k:["billing"]},
+    {n:"COGS and margin by SKU", p:"P3", k:["finance"]},
+    {n:"Export to Tally or Zoho Books", p:"P3", k:["finance"]}
+  ]},
+  {t:"Analytics & BI", s:"Why, not just what", c:[
+    {n:"Conversion funnel", p:"P2", k:["analytics","events"]},
+    {n:"Product performance", p:"P2", k:["analytics"]},
+    {n:"Retention cohorts", p:"P3", k:["analytics"]},
+    {n:"Inventory turns and dead stock", p:"P3", k:["analytics"]},
+    {n:"Custom report builder", p:"P3", k:["analytics"]}
+  ]},
+  {t:"Compliance & Quality", s:"Food-specific, not optional", c:[
+    {n:"FSSAI licence registry and renewals", p:"P1", k:["compliance"]},
+    {n:"Certification document vault", p:"P1", k:["compliance","MinIO"]},
+    {n:"Batch traceability", p:"P2", k:["compliance","inventory"], note:"Lot number to every order it shipped in"},
+    {n:"Complaint log", p:"P2", k:["support","compliance"]},
+    {n:"Recall workflow", p:"P3", k:["compliance","notifications"]}
+  ]},
+  {t:"System & Configuration", s:"The settings that break things", c:[
+    {n:"Store settings", p:"P1", k:["settings"]},
+    {n:"Payment gateway configuration", p:"P1", k:["payments"]},
+    {n:"Shipping configuration", p:"P1", k:["shipping"]},
+    {n:"Provider setup — email, SMS, WhatsApp", p:"P0", k:["notifications"]},
+    {n:"Background job monitor", p:"P1", k:["BullMQ"]},
+    {n:"Webhooks and API keys", p:"P2", k:["api"]},
+    {n:"Feature flags", p:"P2", k:["settings"]},
+    {n:"Marketplace and quick-commerce sync", p:"P3", k:["integrations"]}
+  ]}
+];
+
+const CORE = [
+  {t:"Foundation", s:"The repo and the runtime — all of it P0", c:[
+    {n:"Monorepo scaffold", p:"P0", k:["pnpm","Turborepo"]},
+    {n:"Shared contracts package", p:"P0", k:["Zod","OpenAPI"]},
+    {n:"Shared UI package", p:"P0", k:["React","Tailwind"]},
+    {n:"NestJS API skeleton with module registry", p:"P0", k:["NestJS"]},
+    {n:"Postgres with schema-per-module migrations", p:"P0", k:["PostgreSQL","Drizzle"]},
+    {n:"Docker Compose for local and production", p:"P0", k:["Docker"]},
+    {n:"Caddy reverse proxy, TLS on apex and console", p:"P0", k:["Caddy"]},
+    {n:"CI/CD pipeline", p:"P0", k:["GitHub Actions"]},
+    {n:"Automated backups and a restore drill", p:"P0", k:["pg_dump","cron"], note:"The drill matters more than the backup"},
+    {n:"Staging environment", p:"P0", k:["Docker"]}
+  ]},
+  {t:"Event Backbone", s:"The thing that makes it event-driven rather than just layered", c:[
+    {n:"Event catalog package", p:"P0", k:["Zod"]},
+    {n:"Transactional outbox table and writer", p:"P0", k:["PostgreSQL","Drizzle"]},
+    {n:"Outbox relay to the stream", p:"P0", k:["BullMQ","Redis"]},
+    {n:"Worker app with retry and dead-letter", p:"P0", k:["BullMQ"]},
+    {n:"Idempotent consumer helper", p:"P0", k:["Redis"], note:"At-least-once delivery means handlers must be safe to repeat"},
+    {n:"Event replay tooling", p:"P2", k:["worker"]},
+    {n:"Schema versioning and upcasting", p:"P2", k:["Zod"]}
+  ]},
+  {t:"Domain Modules", s:"Each owns its schema and publishes its events", c:[
+    {n:"identity", p:"P0", k:["NestJS"], note:"OTP, sessions, RBAC"},
+    {n:"waitlist", p:"P0", k:["NestJS"], note:"The only business module P0 needs"},
+    {n:"notifications", p:"P0", k:["NestJS"], note:"Email, SMS and WhatsApp adapters behind one interface"},
+    {n:"catalog", p:"P1", k:["NestJS"]},
+    {n:"cart", p:"P1", k:["NestJS"]},
+    {n:"orders", p:"P1", k:["NestJS"]},
+    {n:"payments", p:"P1", k:["NestJS"]},
+    {n:"customers", p:"P1", k:["NestJS"]},
+    {n:"shipping", p:"P1", k:["NestJS"]},
+    {n:"inventory", p:"P1", k:["NestJS"]},
+    {n:"promotions", p:"P1", k:["NestJS"]},
+    {n:"media", p:"P1", k:["NestJS","MinIO"]},
+    {n:"compliance", p:"P1", k:["NestJS"]},
+    {n:"cms", p:"P1", k:["NestJS"]},
+    {n:"billing", p:"P2", k:["NestJS"]},
+    {n:"returns", p:"P2", k:["NestJS"]},
+    {n:"procurement", p:"P2", k:["NestJS"]},
+    {n:"reviews", p:"P2", k:["NestJS"]},
+    {n:"support", p:"P2", k:["NestJS"]},
+    {n:"analytics", p:"P2", k:["NestJS"]},
+    {n:"subscriptions", p:"P3", k:["NestJS"]},
+    {n:"loyalty", p:"P3", k:["NestJS"]},
+    {n:"integrations", p:"P3", k:["NestJS"]}
+  ]},
+  {t:"Cross-cutting", s:"Built once, used by everything", c:[
+    {n:"Structured logging with trace ids", p:"P0", k:["Pino","OpenTelemetry"]},
+    {n:"Error tracking", p:"P0", k:["Sentry"]},
+    {n:"Rate limiting", p:"P1", k:["Redis"]},
+    {n:"Metrics and dashboards", p:"P1", k:["Prometheus","Grafana"]},
+    {n:"Distributed tracing", p:"P2", k:["OpenTelemetry","Tempo"]},
+    {n:"Search indexing pipeline", p:"P2", k:["Meilisearch","worker"]},
+    {n:"Secrets management", p:"P1", k:["Docker","env"]}
+  ]}
+];
+
+/* ---------- render ---------- */
+const sl = document.getElementById("stacklist");
+STACK.forEach(([layer, choice, why]) => {
+  const row = document.createElement("div");
+  row.className = "srow";
+  const dt = document.createElement("dt");
+  dt.innerHTML = layer;
+  const dd = document.createElement("dd");
+  const b = document.createElement("b"); b.textContent = choice;
+  const s = document.createElement("span"); s.textContent = why;
+  dd.append(b, s);
+  row.append(dt, dd);
+  sl.appendChild(row);
+});
+
+function slug(area, name){
+  return (area + "-" + name).toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 180);
+}
+
+const ALL = [];
+function buildColumn(list, area, mount, tintClass){
+  list.forEach((b, i) => {
+    const sec = document.createElement("section");
+    sec.className = "block " + tintClass;
+    const head = document.createElement("div");
+    head.className = "bh";
+    head.innerHTML = '<span class="num">' + String(i+1).padStart(2,"0") + '</span><h3></h3><span class="bc"></span>';
+    head.querySelector("h3").textContent = b.t;
+    sec.appendChild(head);
+    const ul = document.createElement("ul");
+    ul.className = "tree";
+    b.c.forEach(m => {
+      const id = slug(area, m.n);
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.className = "node s-todo";
+      btn.type = "button";
+      btn.dataset.id = id;
+      btn.dataset.ph = m.p;
+      const box = document.createElement("span"); box.className = "box";
+      const body = document.createElement("span"); body.className = "body";
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = m.n;
+      body.appendChild(nm);
+      if (m.note){ const nt = document.createElement("span"); nt.className = "note"; nt.textContent = m.note; body.appendChild(nt); }
+      if (m.k && m.k.length){
+        const tg = document.createElement("span"); tg.className = "tags";
+        m.k.forEach(k => { const t = document.createElement("span"); t.className = "tag"; t.textContent = k; tg.appendChild(t); });
+        body.appendChild(tg);
+      }
+      const ph = document.createElement("span"); ph.className = "ph ph-" + m.p; ph.textContent = m.p;
+      btn.append(box, body, ph);
+      li.appendChild(btn);
+      ul.appendChild(li);
+      ALL.push({id, el: btn, phase: m.p, block: sec, countEl: head.querySelector(".bc")});
+    });
+    sec.appendChild(ul);
+    mount.appendChild(sec);
+  });
+}
+
+const cols = document.getElementById("cols");
+const colA = document.createElement("div");
+colA.className = "col col-shop";
+colA.innerHTML = '<div class="colhead"><span class="host">protatvanutrition.com</span><h2>Storefront</h2><p>Next.js on the apex domain. Everything a customer touches.</p></div>';
+buildColumn(STORE, "store", colA, "col-shop");
+cols.appendChild(colA);
+
+const colB = document.createElement("div");
+colB.className = "col col-ops";
+colB.innerHTML = '<div class="colhead"><span class="host">console.protatvanutrition.com</span><h2>Internal Console</h2><p>React SPA on the subdomain. Everything your team touches.</p></div>';
+buildColumn(CONSOLE, "console", colB, "col-ops");
+cols.appendChild(colB);
+
+const coreWrap = document.createElement("div");
+coreWrap.className = "col col-core";
+coreWrap.style.marginTop = "14px";
+coreWrap.innerHTML = '<div class="colhead"><span class="host">api &middot; worker &middot; packages</span><h2>Backend &amp; Platform</h2><p>NestJS modular monolith, Postgres, outbox and workers. Separate from both frontends, consumed by both.</p></div>';
+buildColumn(CORE, "core", coreWrap, "col-core");
+document.getElementById("corewrap").appendChild(coreWrap);
+
+const PHASES = [
+  {k:"P0", n:"Brand & waitlist"},
+  {k:"P1", n:"Commerce MVP"},
+  {k:"P2", n:"Operations depth"},
+  {k:"P3", n:"Growth"}
+];
+const progEl = document.getElementById("prog");
+PHASES.forEach(p => {
+  const d = document.createElement("div");
+  d.className = "pcard" + (p.k === "P0" ? " active" : "");
+  d.dataset.ph = p.k;
+  d.innerHTML = '<div class="pl"><span>' + p.k + '</span><span class="pp">0%</span></div><div class="pn"></div><div class="meter"><i></i></div><div class="pc"></div>';
+  d.querySelector(".pn").textContent = p.n;
+  progEl.appendChild(d);
+  const n = ALL.filter(m => m.phase === p.k).length;
+  const c = document.getElementById("c-" + p.k);
+  if (c) c.textContent = n;
+});
+
+/* ---------- state ---------- */
+const NEXT = {todo:"doing", doing:"done", done:"todo"};
+const MARK = {todo:"", doing:"•", done:"✓"};
+const status = Object.create(null);
+let db = null, canWrite = false, inflight = new Set();
+
+function paint(){
+  ALL.forEach(m => {
+    const s = status[m.id] || "todo";
+    m.el.className = "node s-" + s;
+    m.el.querySelector(".box").textContent = MARK[s];
+    m.el.setAttribute("aria-label", m.el.querySelector(".nm").textContent + " — " + s);
+    if (!canWrite) m.el.disabled = true;
+  });
+  PHASES.forEach(p => {
+    const set = ALL.filter(m => m.phase === p.k);
+    const done = set.filter(m => (status[m.id] || "todo") === "done").length;
+    const doing = set.filter(m => (status[m.id] || "todo") === "doing").length;
+    const pct = set.length ? Math.round(done / set.length * 100) : 0;
+    const card = progEl.querySelector('[data-ph="' + p.k + '"]');
+    card.querySelector(".pp").textContent = pct + "%";
+    card.querySelector(".meter i").style.width = pct + "%";
+    card.querySelector(".pc").textContent = done + " done · " + doing + " in progress · " + set.length + " total";
+  });
+  const seen = new Set();
+  ALL.forEach(m => {
+    if (seen.has(m.block)) return;
+    seen.add(m.block);
+    const own = ALL.filter(x => x.block === m.block);
+    const d = own.filter(x => (status[x.id] || "todo") === "done").length;
+    m.countEl.textContent = d + "/" + own.length;
+  });
+  applyFilters();
+}
+
+const filters = {ph:"all", st:"all"};
+function applyFilters(){
+  ALL.forEach(m => {
+    const s = status[m.id] || "todo";
+    const ok = (filters.ph === "all" || m.phase === filters.ph) && (filters.st === "all" || s === filters.st);
+    m.el.closest("li").hidden = !ok;
+  });
+  document.querySelectorAll(".block").forEach(b => {
+    b.classList.toggle("empty", !b.querySelector("li:not([hidden])"));
+  });
+}
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  const k = c.dataset.k;
+  filters[k] = c.dataset.v;
+  document.querySelectorAll('.chip[data-k="' + k + '"]').forEach(o => o.setAttribute("aria-pressed", o === c));
+  applyFilters();
+}));
+
+function setState(txt){ document.getElementById("state").textContent = txt; }
+
+ALL.forEach(m => m.el.addEventListener("click", async () => {
+  if (!canWrite || !db || inflight.has(m.id)) return;
+  const next = NEXT[status[m.id] || "todo"];
+  status[m.id] = next;
+  paint();
+  inflight.add(m.id);
+  try {
+    await db.collection("modules").doc(m.id).set({status: next, updatedAt: new Date().toISOString()});
+  } catch (e) {
+    setState("Could not save that change — " + (e && e.code ? e.code : "unknown") + ".");
+  } finally {
+    inflight.delete(m.id);
+  }
+}));
+
+paint();
+
+(async () => {
+  const user = await claude.use("user");
+  db = await claude.use("db");
+  if (!db) { setState("Read-only — sign in on claude.ai to track progress here."); paint(); return; }
+  const w = await user?.can("data.write");
+  canWrite = w === null || w === undefined ? true : w;
+  setState(canWrite ? "Loading saved progress…" : "Read-only — you do not have edit access to this roadmap.");
+  let settled = false;
+  const timer = setTimeout(() => { if (!settled) setState("Progress is taking a while to load — what you see may be out of date."); }, 10000);
+  db.collection("modules").onSnapshot(snap => {
+    settled = true; clearTimeout(timer);
+    snap.docs.forEach(d => {
+      const v = d.data();
+      if (v && typeof v.status === "string") status[d.id] = v.status;
+    });
+    const done = ALL.filter(m => (status[m.id] || "todo") === "done").length;
+    setState(canWrite
+      ? "Saved automatically · " + done + " of " + ALL.length + " modules done · click a module to change it"
+      : "Read-only · " + done + " of " + ALL.length + " modules done");
+    paint();
+  }, err => {
+    settled = true; clearTimeout(timer);
+    canWrite = false;
+    setState("Progress unavailable (" + err.code + ") — showing the plan without saved status.");
+    paint();
+  });
+})();
+</script>
