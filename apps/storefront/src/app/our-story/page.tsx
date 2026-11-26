@@ -34,7 +34,10 @@ export default function OurStoryPage() {
           height={460}
           priority
           sizes="100vw"
-          className="h-[34vh] w-full object-cover sm:h-[42vh]"
+          // Fixed heights rather than vh: a viewport-relative banner is a
+          // postage stamp on a laptop and a wall on a tall monitor, and it
+          // breaks any full-page capture of the site.
+          className="h-56 w-full object-cover sm:h-72 lg:h-80"
         />
       </Reveal>
 

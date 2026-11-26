@@ -8,3 +8,6 @@ dist/
 .DS_Store
 postgres-data/
 redis-data/
+
+# Review exports, regenerated on demand
+protatva-site-review.pdf

@@ -35,6 +35,28 @@ body {
 }
 
 /*
+  Printing and PDF export. The reveal animation is driven by an observer that
+  never runs in a print context, so without this every revealed section comes
+  out blank. Backgrounds are kept because the palette is most of the design.
+*/
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header {
+    position: static !important;
+  }
+}
+
+/*
   Respecting prefers-reduced-motion is not a nicety here: a floating jar and a
   marquee are exactly the kind of movement that makes some people ill.
 */
