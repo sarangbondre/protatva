@@ -300,11 +300,10 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-5 py-24">
         <Reveal>
           <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-            Two people. One argument, settled.
+            Nothing goes in unless both of them say yes.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-stone">
-            Protatva is what happens when a farmer and a doctor have to agree on the same
-            jar.
+            Protatva is what happens when a farmer and a doctor build the same jar.
           </p>
         </Reveal>
 

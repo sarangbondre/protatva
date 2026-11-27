@@ -17,11 +17,11 @@ export default function OurStoryPage() {
             Our story
           </p>
           <h1 className="mt-4 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            Natural and effective used to be an argument in our house.
+            In our house, natural and effective sat on opposite sides of the table.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-stone">
             One of us grows things and trusts what the soil gives. One of us treats people
-            and trusts what the trial shows. Protatva is what finally made them agree.
+            and trusts what the trial shows. Protatva is where the two finally met.
           </p>
         </Reveal>
       </section>
