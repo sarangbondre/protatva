@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Link from "next/link";
-import { Logo, LogoMark } from "@/components/Logo";
+import { Logo } from "@/components/Logo";
 import { BRAND, PRELAUNCH_TODO } from "@/lib/brand";
 import "./globals.css";
 
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="sticky top-0 z-50 border-b border-bark/[0.07] bg-paper/85 backdrop-blur">
           <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
             <Link href="/" aria-label="Protatva, home">
-              <Logo />
+              <Logo className="h-8 w-auto sm:h-10" />
             </Link>
             {/* On a phone the two links live in the footer; the bar keeps the
                 mark and the one thing we want tapped. */}
@@ -76,17 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto max-w-6xl px-5 py-14">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr]">
               <div className="max-w-xs">
-                <span className="flex items-center gap-2.5">
-                  <LogoMark className="h-8 w-8" />
-                  <span className="flex flex-col leading-none">
-                    <span className="font-display text-lg font-semibold tracking-[0.14em]">
-                      PROTATVA
-                    </span>
-                    <span className="mt-1 text-[0.58rem] uppercase tracking-[0.22em] text-paper/55">
-                      The essence of wellness
-                    </span>
-                  </span>
-                </span>
+                <Logo className="h-11 w-auto" />
                 <p className="mt-4 text-sm leading-relaxed text-paper/60">
                   Chosen with a farmer&rsquo;s eye. Formulated by a doctor. Proven by
                   science.

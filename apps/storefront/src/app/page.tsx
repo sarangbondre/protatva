@@ -196,7 +196,7 @@ export default function HomePage() {
                       className="object-cover transition duration-700 group-hover:scale-[1.07]"
                     />
                   ) : (
-                    <LogoMark className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 opacity-30 transition duration-700 group-hover:scale-110 group-hover:opacity-45" />
+                    <LogoMark className="absolute left-1/2 top-1/2 h-20 w-auto -translate-x-1/2 -translate-y-1/2 opacity-40 transition duration-700 group-hover:scale-110 group-hover:opacity-60" />
                   )}
                   <span className="absolute left-3 top-3 rounded-full bg-paper/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-widest text-cocoa">
                     Coming soon
@@ -321,7 +321,7 @@ export default function HomePage() {
           ].map((c, i) => (
             <Reveal key={c.title} delay={i * 110}>
               <article className="h-full rounded-2xl border border-bark/10 bg-white/70 p-8">
-                <LogoMark className="h-10 w-10" />
+                <LogoMark className="h-11 w-auto" />
                 <h3 className="mt-5 font-display text-2xl font-semibold">{c.title}</h3>
                 <p className="mt-3 leading-relaxed text-stone">{c.body}</p>
               </article>
