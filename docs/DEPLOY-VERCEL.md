@@ -20,6 +20,23 @@ The storefront reaches the API by proxy: `next.config.mjs` rewrites
 `/api/*` to the API project, so the browser only ever sees one origin there
 too. That is the same arrangement Caddy gives us on a real server.
 
+### What the two `vercel.json` files say
+
+Both are validated against Vercel's published schema with
+`additionalProperties: false`, so **no key it does not recognise is allowed**
+— including a `"// note"` key used as a comment. There is nowhere to write a
+comment in these files, which is why the reasoning lives here instead.
+
+`apps/api/vercel.json` builds the shared packages, then the API, then the
+console with `VITE_API_URL=/`, and copies the console's bundle into `public/`
+as the project's static output. That is what puts the console and the API on
+one origin. The rewrite sends anything that is not `/api/*` to the console's
+SPA entry.
+
+`apps/storefront/vercel.json` compiles `@protatva/contracts` before
+`next build`, because the storefront imports it from `dist/` and Vercel does
+not build workspace dependencies on its own.
+
 ### What you give up by not paying
 
 - **Cold starts.** The API sleeps when idle. The first request after a quiet

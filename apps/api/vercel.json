@@ -2,9 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "pnpm install --frozen-lockfile",
-  "// buildCommand": "Builds the API, then the console, and copies the console's bundle into the static output. Console and API therefore share an origin, which is what keeps the staff session cookie first-party — it is SameSite=Lax and would never survive a cross-site request.",
   "buildCommand": "pnpm --filter @protatva/contracts build && pnpm --filter @protatva/events build && pnpm --filter @protatva/api build && VITE_API_URL=/ pnpm --filter @protatva/console build && rm -rf public && cp -r ../console/dist public",
   "outputDirectory": "public",
-  "// rewrites": "Everything that is not an API route is the console's SPA entry.",
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
 }
