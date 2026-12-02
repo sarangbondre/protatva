@@ -97,7 +97,7 @@ Add these environment variables before the first deploy:
 | `NOTIFY_SMS_DRIVER` | `log` |
 | `NOTIFY_EMAIL_DRIVER` | `log` |
 | `STOREFRONT_ORIGIN` | `https://protatvanutrition.com` — no trailing slash |
-| `CONSOLE_ORIGIN` | leave blank for now |
+| `CONSOLE_ORIGIN` | `https://admin.protatvanutrition.com` |
 
 Deploy. You get something like `https://protatva-api.vercel.app` — **copy that
 URL**, the next project needs it.
@@ -133,6 +133,23 @@ curl -s https://<the-url>/api/health
 
 `Protected by Vercel Authentication` means it is still on.
 
+### Give the API its own subdomain
+
+The API project gets `admin.protatvanutrition.com`. Two reasons, and the
+second one matters more than it looks:
+
+1. Its address stops being a Vercel-generated string you have to look up, so
+   `API_ORIGIN` and `CONSOLE_ORIGIN` are things you can type from memory, and
+   they do not move when a branch alias does.
+2. A production **custom** domain is the one address Standard Protection
+   leaves alone. So even with Vercel Authentication on, this subdomain answers
+   — which makes it the reliable way to reach the API, rather than fighting
+   the toggle.
+
+API project → **Settings → Domains** → add `admin.protatvanutrition.com`, then
+put the CNAME it gives you at the domain's DNS as `admin`. Once it resolves,
+that is the API's address and the console's, for good.
+
 ### The admin account
 
 These are not credentials that exist somewhere already. They are the admin
@@ -156,7 +173,7 @@ Two things about how the seed works:
   `SEED_STAFF_PASSWORD` afterwards does nothing, because a row already exists.
   To change it, delete the row in Neon and hit `/api/health` again.
 
-Then set `CONSOLE_ORIGIN` to the API project's URL and redeploy.
+Then set `CONSOLE_ORIGIN` to `https://admin.protatvanutrition.com` and redeploy.
 
 ## 4. The storefront project
 
@@ -168,7 +185,7 @@ Then set `CONSOLE_ORIGIN` to the API project's URL and redeploy.
 | Name | Value |
 |---|---|
 | `NEXT_PUBLIC_API_URL` | `/` |
-| `API_ORIGIN` | the API project's URL from step 3 |
+| `API_ORIGIN` | `https://admin.protatvanutrition.com` |
 | `NEXT_PUBLIC_FSSAI_LICENCE` | `11526996000782` once you have confirmed it |
 
 `NEXT_PUBLIC_API_URL=/` means "the API is on this origin" — true, because
@@ -211,7 +228,7 @@ against the browser's `Origin` header — and redeploy it.
    storefront thinks it has no API: `NEXT_PUBLIC_API_URL` was not `/` at build
    time.
 2. Put your own number in.
-3. Open the API project's URL, sign in, and the number should be listed.
+3. Open `https://admin.protatvanutrition.com`, sign in, and the number should be listed.
 4. Only then move the domain.
 
 ---
