@@ -16,12 +16,14 @@ const PRODUCTS = [
     line: "Premium hemp protein",
     body: "A complete plant protein, with nothing synthetic added.",
     tint: "from-[#EADCC2] to-[#CBB68B]",
+    photo: "/products/hemp-gold.jpg",
   },
   {
     name: "Provita",
     line: "Hemp & nuts, for kids",
     body: "Everyday nutrition they will actually finish.",
     tint: "from-[#F3E3CD] to-[#E0C49B]",
+    photo: "/products/provita.jpg",
   },
   {
     name: "Turmeric Latte",
@@ -35,6 +37,7 @@ const PRODUCTS = [
     line: "Whole-food micronutrients",
     body: "The small stuff you keep missing, in one clean capsule.",
     tint: "from-[#DCE7CB] to-[#A9C27E]",
+    photo: "/products/spirulina.jpg",
   },
 ];
 
