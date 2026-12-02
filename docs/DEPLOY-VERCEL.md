@@ -146,9 +146,38 @@ second one matters more than it looks:
    — which makes it the reliable way to reach the API, rather than fighting
    the toggle.
 
-API project → **Settings → Domains** → add `admin.protatvanutrition.com`, then
-put the CNAME it gives you at the domain's DNS as `admin`. Once it resolves,
-that is the API's address and the console's, for good.
+Vercel first, because it generates the value you then type into DNS. API
+project → **Settings → Domains** → enter `admin.protatvanutrition.com` → Add.
+It will show *Invalid Configuration* and print the CNAME target to create.
+
+### Adding a DNS record at Hostinger
+
+The domain's nameservers are `helios`/`aster.dns-parking.com`, which are
+Hostinger's, so hPanel holds the zone.
+
+**Domains → DNS**, pick the domain, and use the **DNS records** tab — the card
+is called *Manage DNS records*. Add:
+
+| Field | Value |
+|---|---|
+| Type | `CNAME` |
+| Name | `admin` — just the label. Hostinger appends the domain itself. |
+| Target | the value Vercel printed |
+| TTL | leave the default, `14400` |
+
+Then **Add Record**, and back in Vercel the domain verifies itself and the
+certificate is issued.
+
+Do **not** use the *Create subdomain* button. That is for subdomains Hostinger
+itself hosts, and we want this name resolving away from Hostinger entirely — a
+DNS record and nothing else.
+
+Hostinger's docs say to allow up to 24 hours to propagate; a name that never
+existed before is usually live in minutes, because there is no stale answer
+cached anywhere. Records being *replaced* — the apex, later — are the slow
+ones, which is the argument for dropping their TTL a few hours beforehand.
+
+Once it resolves, that address is the API's and the console's, for good.
 
 ### The admin account
 
