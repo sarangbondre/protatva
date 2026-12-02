@@ -102,10 +102,39 @@ Add these environment variables before the first deploy:
 Deploy. You get something like `https://protatva-api.vercel.app` — **copy that
 URL**, the next project needs it.
 
-Open it in a browser: that is the admin console. Sign in with the two `SEED_`
-values. The waiting list will be empty.
+### Turn off Deployment Protection
 
-Then set `CONSOLE_ORIGIN` to that same URL and redeploy.
+New projects are created with **Vercel Authentication** on, which puts a Vercel
+login wall in front of the deployment. You will not notice it — you are signed
+in — but everyone else gets bounced, and so does any request from the
+storefront's proxy.
+
+Project → **Settings → Deployment Protection** → Vercel Authentication → set it
+to **Only Preview Deployments** (or Disabled). Do this on **both** projects.
+A quick way to tell from outside:
+
+```bash
+curl -s https://<the-url>/api/health
+```
+
+`Protected by Vercel Authentication` means it is still on.
+
+### The admin account
+
+`SEED_STAFF_EMAIL` and `SEED_STAFF_PASSWORD` are the login — whatever you typed
+into them. If you have forgotten, Settings → Environment Variables will reveal
+them.
+
+Two things about how the seed works:
+
+- It runs when the **API function first boots**, not when the project deploys.
+  Opening the console at `/` serves static files and never wakes the function,
+  so nothing is created. Hit `/api/health` once to boot it.
+- It only inserts when `identity.staff_users` is **empty**. Changing
+  `SEED_STAFF_PASSWORD` afterwards does nothing, because a row already exists.
+  To change it, delete the row in Neon and hit `/api/health` again.
+
+Then set `CONSOLE_ORIGIN` to the API project's URL and redeploy.
 
 ## 4. The storefront project
 
@@ -169,6 +198,8 @@ against the browser's `Origin` header — and redeploy it.
 
 | Symptom | Cause |
 |---|---|
+| `Protected by Vercel Authentication` | Deployment Protection is still on for that project. |
+| The console loads but the login is rejected | No staff row exists yet — the function has never booted. Hit `/api/health`, then try again. |
 | "Email us to be told first" instead of the field | `NEXT_PUBLIC_API_URL` was not `/` when the storefront was built. Fix it, redeploy. |
 | Signup returns a network error | `API_ORIGIN` is wrong or missing on the storefront project, so `/api` has nowhere to go. |
 | Login succeeds then everything 401s | You put the console on a different origin from the API. It is meant to be served by the API project. |
