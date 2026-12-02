@@ -91,6 +91,10 @@ services:
     build:
       context: .
       dockerfile: apps/storefront/Dockerfile
+      # Baked into the client bundle; see the Dockerfile.
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_SITE_URL}
+        NEXT_PUBLIC_FSSAI_LICENCE: ${NEXT_PUBLIC_FSSAI_LICENCE}
     restart: unless-stopped
     env_file: .env
     environment:
@@ -104,6 +108,8 @@ services:
     build:
       context: .
       dockerfile: infra/Dockerfile.edge
+      args:
+        VITE_API_URL: ${PUBLIC_CONSOLE_URL}
     restart: unless-stopped
     ports:
       - "80:80"

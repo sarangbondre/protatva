@@ -133,19 +133,25 @@ page (Our story, Privacy, Terms and Contact still carry placeholder copy).
 
 ## Deploying
 
-One box runs everything. On AWS that is a `t4g.small` (2 GB, ~$12/month); on
-Hetzner a CX22 (~€4). Both fit the stack with room to spare.
+One box runs everything. Step-by-step: **[docs/DEPLOY.md](docs/DEPLOY.md)**.
+
+The short version, once DNS points at the server and `.env` is filled in from
+`.env.production.example`:
 
 ```bash
-# on the server
-git clone <repo> && cd protatvanutrition
-cp .env.example .env     # set the domains, JWT_SECRET and staff password
 docker compose -f docker-compose.prod.yml up -d --build
 docker compose -f docker-compose.prod.yml run --rm api node dist/platform/db/migrate.js
 ```
 
-Caddy gets TLS certificates for both domains automatically once they point at
-the box. Nothing else to configure.
+Caddy gets TLS certificates for both domains automatically. Sized for a 2 GB
+instance: a Hostinger KVM 2, an AWS `t4g.small` (~$12/month), a Hetzner CX22
+(~EUR 4).
+
+**`PUBLIC_SITE_URL` and `PUBLIC_CONSOLE_URL` are build arguments**, not runtime
+configuration. Next and Vite both inline their public env vars into the client
+bundle, so changing either means `--build`, not a restart. The storefront
+refuses to build without the first one rather than silently shipping a page
+whose waiting-list field cannot reach an API.
 
 ### Memory budget
 
