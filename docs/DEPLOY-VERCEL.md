@@ -135,9 +135,17 @@ curl -s https://<the-url>/api/health
 
 ### The admin account
 
-`SEED_STAFF_EMAIL` and `SEED_STAFF_PASSWORD` are the login — whatever you typed
-into them. If you have forgotten, Settings → Environment Variables will reveal
-them.
+These are not credentials that exist somewhere already. They are the admin
+account being **created**: you pick both, and whatever you put in them is the
+login. The email is only a username — nothing is ever sent to it, and it does
+not have to be an inbox that works.
+
+**The password must be at least 8 characters.** The seed does not check, but
+the login does, so a shorter one creates an account that can never sign in.
+Email case does not matter; both sides lower it.
+
+If you have forgotten what you set, Settings → Environment Variables reveals
+the values.
 
 Two things about how the seed works:
 
