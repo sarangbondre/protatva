@@ -35,7 +35,4 @@ export const BRAND = {
  * once it is genuinely settled — the point is that it is impossible to launch
  * without noticing.
  */
-export const PRELAUNCH_TODO: readonly string[] = [
-  "Confirm the FSSAI licence number and the phone number against the certificate",
-  "Confirm hello@protatvanutrition.com receives mail",
-];
+export const PRELAUNCH_TODO: readonly string[] = [];
