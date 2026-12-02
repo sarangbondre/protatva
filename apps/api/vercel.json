@@ -4,5 +4,9 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm --filter @protatva/contracts build && pnpm --filter @protatva/events build && pnpm --filter @protatva/api build && VITE_API_URL=/ pnpm --filter @protatva/console build && rm -rf public && cp -r ../console/dist public",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api", "destination": "/api/index" },
+    { "source": "/api/:apiPath*", "destination": "/api/index" },
+    { "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }
+  ]
 }

@@ -42,7 +42,33 @@ async function boot(): Promise<Handler> {
   return app.getHttpAdapter().getInstance() as Handler;
 }
 
+/**
+ * Vercel sends every `/api/*` request to this one function through a rewrite,
+ * and the path Nest sees is not reliably the path the browser asked for.
+ * Observed on a real deployment, a dynamic route arrives with the original
+ * path intact and the captured segments appended as a repeated query
+ * parameter; a rewrite to a fixed destination may instead arrive as that
+ * destination. Vercel documents neither, so rebuild the request path from the
+ * capture whenever it is present and leave it alone when it is not. Nest
+ * routes on the path, so getting this wrong 404s everything below /api/x.
+ */
+const CAPTURE = "apiPath";
+
+export function restorePath(url: string): string {
+  const parsed = new URL(url, "http://localhost");
+  const captured = parsed.searchParams.getAll(CAPTURE);
+  if (captured.length === 0) return url;
+
+  parsed.searchParams.delete(CAPTURE);
+  const query = parsed.searchParams.toString();
+  // Repeated params are one segment each; a single param may hold the lot.
+  const path = captured.join("/").replace(/^\/+/, "");
+  return "/api/" + path + (query ? "?" + query : "");
+}
+
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
+  if (req.url) req.url = restorePath(req.url);
+
   cached ??= boot().catch((e) => {
     // A failed boot must not be cached, or every later invocation on this
     // container replays the same error with no way back.
