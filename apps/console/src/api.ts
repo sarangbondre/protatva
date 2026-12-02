@@ -1,6 +1,10 @@
 import type { LeadListResult, StaffUser } from "@protatva/contracts";
 
-const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
+// "/" means the API answers on this same origin. That is how the Vercel
+// deployment works — the console ships as static files inside the API
+// project — and it is what keeps the staff cookie first-party.
+const CONFIGURED = import.meta.env.VITE_API_URL as string | undefined;
+const BASE = CONFIGURED === "/" ? "" : (CONFIGURED ?? "http://localhost:4000");
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(BASE + "/api" + path, {

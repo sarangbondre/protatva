@@ -8,10 +8,22 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // deploys everywhere else.
 const onVercel = Boolean(process.env.VERCEL);
 
+// Where the API actually lives, when it is not on this origin already. Setting
+// it makes this app proxy /api to there, so the browser only ever talks to one
+// origin: no CORS, and the session cookie stays first-party. Behind Caddy the
+// reverse proxy does this instead and the variable is left unset.
+const apiOrigin = process.env.API_ORIGIN?.replace(/\/$/, "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ["@protatva/contracts"],
+
+  async rewrites() {
+    if (!apiOrigin) return [];
+    return [{ source: "/api/:path*", destination: `${apiOrigin}/api/:path*` }];
+  },
+
   ...(onVercel
     ? {}
     : {

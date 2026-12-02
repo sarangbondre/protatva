@@ -14,7 +14,11 @@ export class DbService implements OnModuleDestroy {
   constructor(@Inject(ConfigService) config: ConfigService) {
     const url = config.get<string>("DATABASE_URL");
     if (!url) throw new Error("DATABASE_URL is not set");
-    this.pool = new Pool({ connectionString: url, max: 10 });
+    // One pool per process. On a server that is one process; on serverless it
+    // is one per warm container, so the ceiling has to come down or a free
+    // Postgres runs out of connections before it runs out of rows.
+    const max = Number(config.get("DB_POOL_MAX") ?? 10);
+    this.pool = new Pool({ connectionString: url, max });
     this.db = drizzle(this.pool, { schema });
   }
 

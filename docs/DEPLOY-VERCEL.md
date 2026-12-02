@@ -1,0 +1,170 @@
+# Deploying free, on Vercel
+
+The whole thing — brand site, working waiting list, admin login — on Vercel's
+free tier plus a free Postgres. No card, no server to patch.
+
+**Two Vercel projects**, not four. Vercel's import screen says "multiple apps
+detected"; you decline it both times and set a Root Directory instead.
+
+| Project | Root directory | Serves |
+|---|---|---|
+| `protatva` | `apps/storefront` | The public site, at `protatva.sarang.ai` |
+| `protatva-api` | `apps/api` | The API **and** the admin console, on one origin |
+
+The console ships as static files inside the API project on purpose. The staff
+session cookie is `SameSite=Lax`, so it is only ever sent to the origin that
+set it — put the console on a different domain from the API and the login
+appears to succeed and then every request 401s. One origin, no such problem.
+
+The storefront reaches the API by proxy: `next.config.mjs` rewrites
+`/api/*` to the API project, so the browser only ever sees one origin there
+too. That is the same arrangement Caddy gives us on a real server.
+
+### What you give up by not paying
+
+- **Cold starts.** The API sleeps when idle. The first request after a quiet
+  spell takes a second or two. Nobody notices on a signup form.
+- **No worker.** Nothing drains the outbox, so no welcome SMS is sent. The
+  signup is still recorded, and the event is still in `platform.outbox` waiting
+  — that is what an outbox is for. You are not losing anything you have today,
+  because the SMS driver is `log` until there is a DLT-approved template.
+- **Hobby is specified as non-commercial.** A brand site is commercial. In
+  practice pre-launch pages live on Hobby constantly; it is still their call,
+  not mine.
+
+---
+
+## 1. A database (5 minutes)
+
+Sign up at **neon.tech** → create a project in the region closest to you.
+
+Copy the **pooled** connection string — Neon shows both, and the pooled one
+has `-pooler` in the host. Serverless functions come and go constantly, so the
+pooler is what stops them exhausting the connection limit.
+
+It looks like:
+
+```
+postgresql://USER:PASSWORD@ep-something-pooler.region.aws.neon.tech/neondb?sslmode=require
+```
+
+## 2. Create the tables
+
+From your laptop, in the repo:
+
+```bash
+DATABASE_URL="<paste the neon url>" pnpm db:migrate
+```
+
+It prints `migrations applied`. Nothing else connects to Neon from your
+machine, so this is the only time you need the URL locally.
+
+## 3. The API project
+
+**vercel.com/new** → import `sarangbondre/protatva`.
+
+- **Root Directory** → `apps/api`
+- **Project Name** → `protatva-api`
+- Leave the build and install commands alone — `apps/api/vercel.json` sets them.
+
+Add these environment variables before the first deploy:
+
+| Name | Value |
+|---|---|
+| `DATABASE_URL` | the Neon pooled URL |
+| `JWT_SECRET` | `openssl rand -base64 48` |
+| `DB_POOL_MAX` | `1` |
+| `SESSION_TTL_HOURS` | `720` |
+| `SEED_STAFF_EMAIL` | your admin email |
+| `SEED_STAFF_PASSWORD` | a real password — this creates the account |
+| `NOTIFY_SMS_DRIVER` | `log` |
+| `NOTIFY_EMAIL_DRIVER` | `log` |
+| `STOREFRONT_ORIGIN` | `https://protatva.sarang.ai` |
+| `CONSOLE_ORIGIN` | leave blank for now |
+
+Deploy. You get something like `https://protatva-api.vercel.app` — **copy that
+URL**, the next project needs it.
+
+Open it in a browser: that is the admin console. Sign in with the two `SEED_`
+values. The waiting list will be empty.
+
+Then set `CONSOLE_ORIGIN` to that same URL and redeploy.
+
+## 4. The storefront project
+
+**vercel.com/new** → import the same repo again.
+
+- **Root Directory** → `apps/storefront`
+- **Project Name** → `protatva`
+
+| Name | Value |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | `/` |
+| `API_ORIGIN` | the API project's URL from step 3 |
+| `NEXT_PUBLIC_FSSAI_LICENCE` | `11526996000782` once you have confirmed it |
+
+`NEXT_PUBLIC_API_URL=/` means "the API is on this origin" — true, because
+`API_ORIGIN` makes this project proxy to it. Both are read at build time, so
+changing either needs a redeploy, not a restart.
+
+Deploy.
+
+## 5. The domain
+
+Project → **Settings → Domains** → add `protatva.sarang.ai`.
+
+At `sarang.ai`'s DNS:
+
+```bash
+protatva    CNAME    cname.vercel-dns.com
+```
+
+Vercel issues the certificate once that resolves.
+
+Then go back to the **API** project and make sure `STOREFRONT_ORIGIN` is
+`https://protatva.sarang.ai`, and redeploy it.
+
+## 6. Check it
+
+1. `https://protatva.sarang.ai` — you should see a **field** that says "Mobile
+   or email". If instead it says *"Email us to be told first"*, the storefront
+   thinks it has no API: `NEXT_PUBLIC_API_URL` was not `/` at build time.
+2. Put your own number in.
+3. Open the API project's URL, sign in, and the number should be listed.
+
+---
+
+## When something is wrong
+
+| Symptom | Cause |
+|---|---|
+| "Email us to be told first" instead of the field | `NEXT_PUBLIC_API_URL` was not `/` when the storefront was built. Fix it, redeploy. |
+| Signup returns a network error | `API_ORIGIN` is wrong or missing on the storefront project, so `/api` has nowhere to go. |
+| Login succeeds then everything 401s | You put the console on a different origin from the API. It is meant to be served by the API project. |
+| `relation "waitlist.leads" does not exist` | Step 2 was skipped. |
+| `too many connections` from Neon | `DB_POOL_MAX` is not `1`, or you used the direct URL instead of the pooled one. |
+| Build fails on a missing workspace package | Root Directory is wrong. It is `apps/api` and `apps/storefront`, never the repo root. |
+
+## Moving off it later
+
+Nothing here is a fork of the architecture — it is the same NestJS app, with
+`src/vercel.ts` handing Vercel the Express instance instead of listening on a
+port. When you want the worker, real SMS and no cold starts, `docs/DEPLOY.md`
+puts all of it on one small box, and the only thing that changes is where
+`DATABASE_URL` points.
+
+---
+
+## Verified 2 December 2026
+
+The deployed shape was run locally first — the compiled serverless handler
+behind a plain HTTP server, with the console's built bundle served as static
+files beside it, which is exactly what `apps/api/vercel.json` describes:
+
+- `/api/health` returned `database: up`
+- a signup through `/api/waitlist` was written and came back `alreadyOnList: false`
+- a staff login set its cookie, and `/api/admin/leads` returned that lead
+- the same request without the cookie was refused
+- in a browser: sign out, sign in again, and the waiting list rendered
+
+Untested here: Vercel's own build and routing, and Neon.

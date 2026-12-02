@@ -6,11 +6,17 @@ const CONFIGURED = process.env.NEXT_PUBLIC_API_URL;
  * on a static host, say — should say so rather than quietly post to a machine
  * that is not there.
  */
-const BASE =
-  CONFIGURED ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:4000");
+// "/" means the API answers on this same origin — a rewrite or a reverse
+// proxy puts it there. That works on any domain, including preview URLs,
+// without rebuilding.
+const SAME_ORIGIN = CONFIGURED === "/";
+
+const BASE = SAME_ORIGIN
+  ? ""
+  : (CONFIGURED ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:4000"));
 
 /** False when this build has no API behind it; the UI offers email instead. */
-export const apiReady = BASE.length > 0;
+export const apiReady = SAME_ORIGIN || BASE.length > 0;
 
 export type ApiFailure = {
   code: string;
