@@ -109,8 +109,22 @@ login wall in front of the deployment. You will not notice it — you are signed
 in — but everyone else gets bounced, and so does any request from the
 storefront's proxy.
 
-Project → **Settings → Deployment Protection** → Vercel Authentication → set it
-to **Only Preview Deployments** (or Disabled). Do this on **both** projects.
+Project → **Settings → Deployment Protection** → Vercel Authentication →
+**switch the toggle off**. Do this on **both** projects.
+
+Changing the *scope* is not enough, and this is the part that wastes an
+afternoon. The scope choices are **Standard Protection** and **All
+Deployments**, and Vercel's own wording for the first is that it "protects all
+domains except production domains" — then, specifically: "When you enable
+Standard Protection, the production generated deployment URL becomes
+restricted." So under Standard Protection every `*.vercel.app` URL stays behind
+the wall, branch aliases included. Only a production **custom** domain is
+exempt.
+
+Which means that until `protatvanutrition.com` is attached, the toggle has to
+be off or nothing is reachable. Disabling it needs no redeploy — "Disabling
+Vercel Authentication renders all existing deployments unprotected."
+
 A quick way to tell from outside:
 
 ```bash
@@ -198,7 +212,7 @@ against the browser's `Origin` header — and redeploy it.
 
 | Symptom | Cause |
 |---|---|
-| `Protected by Vercel Authentication` | Deployment Protection is still on for that project. |
+| `Protected by Vercel Authentication` | The Vercel Authentication toggle is still on. Narrowing its scope to Standard Protection does not free a `*.vercel.app` URL. |
 | The console loads but the login is rejected | No staff row exists yet — the function has never booted. Hit `/api/health`, then try again. |
 | "Email us to be told first" instead of the field | `NEXT_PUBLIC_API_URL` was not `/` when the storefront was built. Fix it, redeploy. |
 | Signup returns a network error | `API_ORIGIN` is wrong or missing on the storefront project, so `/api` has nowhere to go. |
