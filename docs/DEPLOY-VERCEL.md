@@ -8,7 +8,7 @@ detected"; you decline it both times and set a Root Directory instead.
 
 | Project | Root directory | Serves |
 |---|---|---|
-| `protatva` | `apps/storefront` | The public site, at `protatva.sarang.ai` |
+| `protatva` | `apps/storefront` | The public site, at `protatvanutrition.com` |
 | `protatva-api` | `apps/api` | The API **and** the admin console, on one origin |
 
 The console ships as static files inside the API project on purpose. The staff
@@ -79,7 +79,7 @@ Add these environment variables before the first deploy:
 | `SEED_STAFF_PASSWORD` | a real password — this creates the account |
 | `NOTIFY_SMS_DRIVER` | `log` |
 | `NOTIFY_EMAIL_DRIVER` | `log` |
-| `STOREFRONT_ORIGIN` | `https://protatva.sarang.ai` |
+| `STOREFRONT_ORIGIN` | `https://protatvanutrition.com` — no trailing slash |
 | `CONSOLE_ORIGIN` | leave blank for now |
 
 Deploy. You get something like `https://protatva-api.vercel.app` — **copy that
@@ -111,26 +111,40 @@ Deploy.
 
 ## 5. The domain
 
-Project → **Settings → Domains** → add `protatva.sarang.ai`.
+`protatvanutrition.com` currently serves the old page from a LiteSpeed/PHP
+shared host. Pointing it here **replaces that page**, so do this last, once
+the `.vercel.app` URL looks right.
 
-At `sarang.ai`'s DNS:
+Storefront project → **Settings → Domains** → add both
+`protatvanutrition.com` and `www.protatvanutrition.com`.
 
-```bash
-protatva    CNAME    cname.vercel-dns.com
-```
+Vercel then prints the two records to create. **Copy them from that screen** —
+the values are per project now, not the fixed `cname.vercel-dns.com` they used
+to be, and a target borrowed from another project will not validate:
 
-Vercel issues the certificate once that resolves.
+| Host | Type | Value |
+|---|---|---|
+| `@` | `A` | the IPv4 address Settings → Domains shows |
+| `www` | `CNAME` | the target it shows, like `xxxx.vercel-dns-017.com` |
 
-Then go back to the **API** project and make sure `STOREFRONT_ORIGIN` is
-`https://protatva.sarang.ai`, and redeploy it.
+Set those at whoever holds the domain's DNS today — the same panel as the old
+host. Vercel issues the certificate once they resolve, which can take up to an
+hour but is usually minutes. Vercel suggests making `www` primary and
+redirecting the apex to it; either direction works.
+
+Then go back to the **API** project, set `STOREFRONT_ORIGIN` to
+`https://protatvanutrition.com` — no trailing slash, it is matched exactly
+against the browser's `Origin` header — and redeploy it.
 
 ## 6. Check it
 
-1. `https://protatva.sarang.ai` — you should see a **field** that says "Mobile
-   or email". If instead it says *"Email us to be told first"*, the storefront
-   thinks it has no API: `NEXT_PUBLIC_API_URL` was not `/` at build time.
+1. The storefront's `.vercel.app` URL — you should see a **field** that says
+   "Mobile or email". If instead it says *"Email us to be told first"*, the
+   storefront thinks it has no API: `NEXT_PUBLIC_API_URL` was not `/` at build
+   time.
 2. Put your own number in.
 3. Open the API project's URL, sign in, and the number should be listed.
+4. Only then move the domain.
 
 ---
 
