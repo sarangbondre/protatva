@@ -3,6 +3,38 @@ import { LogoMark } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
+const GAPS = [
+  {
+    tag: "Macro",
+    title: "The building blocks",
+    body: "Protein and the everyday fuel meals so often skimp on — especially on plant-forward, busy-city diets.",
+  },
+  {
+    tag: "Micro",
+    title: "The quiet essentials",
+    body: "The vitamins and minerals that never show up on the plate, but show up in how you actually feel.",
+  },
+];
+
+const REASONS = [
+  {
+    title: "Chosen with a farmer’s eye",
+    body: "Decades of knowing good raw material from the rest. We vet every source and reject what doesn’t meet the bar.",
+  },
+  {
+    title: "Formulated by a doctor",
+    body: "In-house nutrition expertise shapes every formula — not a marketing brief.",
+  },
+  {
+    title: "Backed by science",
+    body: "We explain what each nutrient does, in plain language. No mystery blends, no hand-waving.",
+  },
+  {
+    title: "Fully natural",
+    body: "Clean labels you can actually read. No fillers, no synthetics, nothing to hide.",
+  },
+];
+
 const PROMISES = [
   "Chosen with a farmer's eye",
   "Formulated by a doctor",
@@ -21,21 +53,21 @@ const PRODUCTS = [
   {
     name: "Provita",
     line: "Hemp & nuts, for kids",
-    body: "Everyday nutrition they will actually finish.",
+    body: "A kids’ hemp & nuts blend — everyday nutrition they’ll actually take.",
     tint: "from-[#F3E3CD] to-[#E0C49B]",
     photo: "/products/provita.jpg",
   },
   {
     name: "Turmeric Latte",
     line: "PM nocturnal elixir",
-    body: "An adaptogenic golden blend for the end of the day.",
+    body: "An adaptogenic golden blend. Warmth, calm and real botanicals — no shortcuts.",
     tint: "from-[#F7DFA8] to-[#E6AE3C]",
     photo: "/products/turmeric-latte.jpg",
   },
   {
     name: "Spirulina",
     line: "Whole-food micronutrients",
-    body: "The small stuff you keep missing, in one clean capsule.",
+    body: "Whole-food micronutrients, in a clean daily capsule.",
     tint: "from-[#DCE7CB] to-[#A9C27E]",
     photo: "/products/spirulina.jpg",
   },
@@ -88,13 +120,22 @@ export default function HomePage() {
 
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-stone">
               Protatva closes the everyday nutrition gap — macro and micro — with fully
-              natural supplements. No fillers, no hidden actives, no fine print.
+              natural supplements.{" "}
+              <span className="font-medium text-bark">
+                Chosen with a farmer’s eye. Formulated by a doctor. Proven by science.
+              </span>
             </p>
 
             <div id="waitlist" className="mt-9 max-w-lg scroll-mt-28">
               <p className="mb-3 font-display text-xl">Want the first batch?</p>
               <WaitlistForm />
             </div>
+
+            <p className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.14em] text-stone">
+              Chosen by a farmer
+              <span className="inline-block h-1 w-1 rounded-full bg-gold" aria-hidden />
+              Formulated by a doctor
+            </p>
           </Reveal>
 
           {/* The jar, floating over a turmeric glow, with dust rising off it. */}
@@ -170,6 +211,74 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ───────────────────────── the gap ───────────────────────── */}
+      <section className="mx-auto max-w-6xl px-5 py-24">
+        <Reveal className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            The problem
+          </p>
+          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+            Modern plates, missing pieces.
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-stone">
+            Even a good Indian diet leaves gaps — enough on the plate, not enough of what
+            quietly does the work. Protatva is built to fill them, with nothing synthetic.
+          </p>
+        </Reveal>
+
+        <div className="mt-12 grid gap-7 sm:grid-cols-2">
+          {GAPS.map((g, i) => (
+            <Reveal key={g.tag} delay={i * 110}>
+              <article className="h-full rounded-2xl border border-bark/10 bg-white/70 p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                  {g.tag}
+                </p>
+                <h3 className="mt-4 font-display text-2xl font-semibold">{g.title}</h3>
+                <p className="mt-3 leading-relaxed text-stone">{g.body}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────────────────────── why protatva ───────────────────────── */}
+      <section className="relative overflow-hidden bg-bark text-paper">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(55% 70% at 18% 22%, rgba(235,179,74,0.20) 0%, rgba(50,32,15,0) 70%)",
+          }}
+          aria-hidden
+        />
+        <div className="relative mx-auto max-w-6xl px-5 py-24">
+          <Reveal className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber">
+              Why Protatva
+            </p>
+            <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+              Most brands ask you to pick a side. We don’t.
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-paper/75">
+              “Natural” too often means unproven. “Scientific” too often means
+              synthetic. We refuse the trade-off — and the proof is who stands behind every
+              batch.
+            </p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-7 sm:grid-cols-2">
+            {REASONS.map((r, i) => (
+              <Reveal key={r.title} delay={i * 90}>
+                <article className="h-full rounded-2xl border border-paper/15 bg-paper/[0.06] p-8">
+                  <h3 className="font-display text-xl font-semibold text-amber">{r.title}</h3>
+                  <p className="mt-3 leading-relaxed text-paper/70">{r.body}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ───────────────────────── products ───────────────────────── */}
       <section className="mx-auto max-w-6xl px-5 py-24">
         <Reveal>
@@ -177,7 +286,8 @@ export default function HomePage() {
             Four ways to close the gap.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-stone">
-            A short range, each one built for a job your day actually has.
+            A focused range, each built around a single job — and a label you’ll want to
+            read.
           </p>
         </Reveal>
 
@@ -202,7 +312,7 @@ export default function HomePage() {
                     <LogoMark className="absolute left-1/2 top-1/2 h-20 w-auto -translate-x-1/2 -translate-y-1/2 opacity-40 transition duration-700 group-hover:scale-110 group-hover:opacity-60" />
                   )}
                   <span className="absolute left-3 top-3 rounded-full bg-paper/90 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-widest text-cocoa">
-                    Coming soon
+                    Launching soon
                   </span>
                 </div>
 
@@ -301,34 +411,57 @@ export default function HomePage() {
 
       {/* ───────────────────── the family behind it ───────────────────── */}
       <section className="mx-auto max-w-6xl px-5 py-24">
-        <Reveal>
-          <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-            Nothing goes in unless both of them say yes.
+        <Reveal className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            The family behind it
+          </p>
+          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+            Two kinds of expertise. One kitchen table.
           </h2>
-          <p className="mt-4 max-w-xl text-lg text-stone">
-            Protatva is what happens when a farmer and a doctor build the same jar.
+          <p className="mt-4 text-lg leading-relaxed text-stone">
+            Protatva isn’t assembled by a contract lab and a logo. It’s the meeting point
+            of two people who’ve spent their lives on opposite ends of the same question:
+            what actually nourishes us?
           </p>
         </Reveal>
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2">
           {[
             {
-              title: "The farmer's eye",
-              body: "Knows which soil the turmeric came out of, and which season it should not have. Ingredients are chosen before they are formulated.",
+              role: "Sourcing & quality",
+              title: "The farmer’s eye",
+              body: "An organic-farming expert who reads raw material the way few can — judging quality at the source, and turning away anything that doesn’t earn its place in the tin.",
             },
             {
-              title: "The doctor's formula",
-              body: "Knows what a dose has to be to do anything at all. Nothing goes in at a sprinkle so it can be printed on the front.",
+              role: "Formulation & nutrition",
+              title: "The doctor’s formula",
+              body: "A practitioner and nutrition expert who translates what the body needs into formulas that are honest about the science — and gentle enough for the whole family.",
             },
           ].map((c, i) => (
             <Reveal key={c.title} delay={i * 110}>
               <article className="h-full rounded-2xl border border-bark/10 bg-white/70 p-8">
                 <LogoMark className="h-11 w-auto" />
-                <h3 className="mt-5 font-display text-2xl font-semibold">{c.title}</h3>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                  {c.role}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold">{c.title}</h3>
                 <p className="mt-3 leading-relaxed text-stone">{c.body}</p>
               </article>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* ───────────────────────── essence ───────────────────────── */}
+      <section className="border-y border-bark/10 bg-cream/50">
+        <div className="mx-auto max-w-3xl px-5 py-20">
+          <Reveal>
+            <p className="text-center font-display text-2xl font-medium leading-snug sm:text-[1.75rem]">
+              In Sanskrit, <em className="text-gold">tatva</em> means essence — the elements a
+              thing is truly made of. Protatva is the essence of nutrition: the elements
+              your body actually runs on.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -345,15 +478,18 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-6xl px-5 py-24">
           <Reveal className="max-w-2xl">
             <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-              Be first in line.
+              Be there when we launch.
             </h2>
             <p className="mt-4 text-lg text-paper/70">
-              Drop a number or an email. One message before we launch, one on the day the
-              first jars ship, and that is the whole relationship until you want more.
+              Join the waiting list for first access, founding-member pricing, and the
+              story as it unfolds.
             </p>
             <div className="mt-8 max-w-lg">
               <WaitlistForm tone="dark" />
             </div>
+            <p className="mt-10 font-display text-lg italic text-amber">
+              — From our family to yours.
+            </p>
           </Reveal>
         </div>
       </section>
