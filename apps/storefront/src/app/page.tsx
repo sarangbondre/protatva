@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { LogoMark } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
@@ -63,6 +64,7 @@ const PRODUCTS = [
     body: "An adaptogenic golden blend. Warmth, calm and real botanicals — no shortcuts.",
     tint: "from-[#F7DFA8] to-[#E6AE3C]",
     photo: "/products/turmeric-latte.jpg",
+    href: "/products/turmeric-latte",
   },
   {
     name: "Spirulina",
@@ -70,25 +72,6 @@ const PRODUCTS = [
     body: "Whole-food micronutrients, in a clean daily capsule.",
     tint: "from-[#DCE7CB] to-[#A9C27E]",
     photo: "/products/spirulina.jpg",
-  },
-];
-
-const PATHWAYS = [
-  {
-    title: "Joint comfort and stiffness relief",
-    actives: "Turmeric and shallaki, the pair that does the work on inflammation.",
-  },
-  {
-    title: "Stress calm",
-    actives: "Ashwagandha KSM-66 — the studied extract, at a dose worth studying.",
-  },
-  {
-    title: "Restful sleep",
-    actives: "Saffron, nutmeg and khus khus, the reason this one is for the evening.",
-  },
-  {
-    title: "Better absorption",
-    actives: "Black pepper, because curcumin on its own mostly leaves the way it came.",
   },
 ];
 
@@ -185,8 +168,13 @@ export default function HomePage() {
             </div>
 
             <p className="mt-5 text-center text-sm text-stone">
-              <span className="font-medium text-bark">Golden Milk Turmeric Latte</span> · the
-              first of four
+              <Link
+                href="/products/turmeric-latte"
+                className="font-medium text-bark underline underline-offset-4 transition hover:text-moss"
+              >
+                Golden Milk Turmeric Latte
+              </Link>{" "}
+              · the first of four
             </p>
           </Reveal>
         </div>
@@ -280,7 +268,7 @@ export default function HomePage() {
       </section>
 
       {/* ───────────────────────── products ───────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-24">
+      <section id="products" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24">
         <Reveal>
           <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
             Four ways to close the gap.
@@ -292,8 +280,8 @@ export default function HomePage() {
         </Reveal>
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {PRODUCTS.map((p, i) => (
-            <Reveal key={p.name} delay={i * 90}>
+          {PRODUCTS.map((p, i) => {
+            const card = (
               <article className="group h-full overflow-hidden rounded-2xl border border-bark/10 bg-white/70 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-28px_rgba(50,32,15,0.5)]">
                 <div
                   className={
@@ -320,92 +308,29 @@ export default function HomePage() {
                   <h3 className="font-display text-xl font-semibold">{p.name}</h3>
                   <p className="mt-0.5 text-sm text-gold">{p.line}</p>
                   <p className="mt-3 text-sm leading-relaxed text-stone">{p.body}</p>
+                  {p.href ? (
+                    <p className="mt-4 text-sm font-medium text-bark underline underline-offset-4">
+                      What is inside
+                    </p>
+                  ) : null}
                 </div>
               </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+            );
 
-      {/* ───────────────────── what is inside ───────────────────── */}
-      <section className="border-y border-bark/10 bg-cream/50">
-        <div className="mx-auto max-w-6xl px-5 py-24">
-          <Reveal className="max-w-2xl">
-            <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
-              Every gram has a job.
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-stone">
-              Golden Milk is not turmeric with a nice label on it. Four pathways, each
-              with the botanical that actually serves it — and the dose to match.
-            </p>
-          </Reveal>
-
-          <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-14">
-            <Reveal className="order-2 lg:order-1">
-              <Image
-                src="/products/turmeric-root.jpg"
-                alt="Fresh turmeric root, sliced to show the colour, beside loose turmeric powder on a wooden board"
-                width={810}
-                height={681}
-                sizes="(max-width: 1024px) 90vw, 40vw"
-                className="w-full rounded-2xl shadow-[0_24px_54px_-32px_rgba(50,32,15,0.65)]"
-              />
-              <div className="mt-6 flex flex-wrap gap-2">
-                {[
-                  "No milk powder",
-                  "No maltodextrin",
-                  "No refined sugar",
-                  "No metal-ion fillers",
-                ].map((n) => (
-                  <span
-                    key={n}
-                    className="rounded-full border border-bark/15 bg-paper px-3 py-1.5 text-xs font-medium text-cocoa"
-                  >
-                    {n}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
-
-            <div className="order-1 lg:order-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-                The four-pathway recovery matrix
-              </p>
-              <ol className="mt-5">
-                {PATHWAYS.map((p, i) => (
-                  <Reveal key={p.title} delay={i * 80}>
-                    <li className="flex gap-5 border-b border-bark/10 py-5 last:border-0">
-                      <span className="font-display text-2xl font-semibold text-gold/60">
-                        0{i + 1}
-                      </span>
-                      <span>
-                        <span className="block font-display text-xl font-semibold">
-                          {p.title}
-                        </span>
-                        <span className="mt-1 block text-sm leading-relaxed text-stone">
-                          {p.actives}
-                        </span>
-                      </span>
-                    </li>
-                  </Reveal>
-                ))}
-              </ol>
-
-              <Reveal delay={320}>
-                <p className="mt-7 text-sm leading-relaxed text-stone">
-                  <span className="font-medium text-bark">The whole list:</span> turmeric,
-                  poppy seed powder, curcumin extract, ashwagandha KSM-66, shallaki
-                  extract, ginger, cardamom, nutmeg, black pepper, saffron. That is all of
-                  it — there is no second list.
-                </p>
-                <p className="mt-4 text-sm text-stone">
-                  12 kcal and <span className="font-medium text-bark">0&thinsp;g added sugar</span>{" "}
-                  per 3.5&thinsp;g serve. Contains poppy seeds; made in a facility that
-                  handles tree nuts and seeds.
-                </p>
+            // Only the one with somewhere to go becomes a link; the rest would
+            // be a dead end dressed up as a destination.
+            return (
+              <Reveal key={p.name} delay={i * 90}>
+                {p.href ? (
+                  <Link href={p.href} className="block h-full">
+                    {card}
+                  </Link>
+                ) : (
+                  card
+                )}
               </Reveal>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </section>
 
