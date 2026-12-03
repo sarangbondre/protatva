@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Link from "next/link";
+import { SiteNav } from "@/components/SiteNav";
 import { Logo } from "@/components/Logo";
 import { BRAND, PRELAUNCH_TODO } from "@/lib/brand";
 import "./globals.css";
@@ -40,35 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={display.variable + " " + sans.variable}>
       <body className="font-sans antialiased">
-        <header className="sticky top-0 z-50 border-b border-bark/[0.07] bg-paper/85 backdrop-blur">
-          <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
-            <Link href="/" aria-label="Protatva, home">
-              <Logo className="h-8 w-auto sm:h-10" />
-            </Link>
-            {/* On a phone the two links live in the footer; the bar keeps the
-                mark and the one thing we want tapped. */}
-            <div className="flex items-center gap-6 text-sm">
-              <Link
-                href="/our-story"
-                className="hidden text-stone transition hover:text-bark sm:inline"
-              >
-                Our story
-              </Link>
-              <Link
-                href="/contact"
-                className="hidden text-stone transition hover:text-bark sm:inline"
-              >
-                Contact
-              </Link>
-              <a
-                href="/#waitlist"
-                className="whitespace-nowrap rounded-full bg-bark px-3.5 py-2 text-[0.7rem] font-semibold tracking-wide text-paper transition hover:bg-moss sm:px-4 sm:text-xs"
-              >
-                Join the waitlist
-              </a>
-            </div>
-          </nav>
-        </header>
+        <SiteNav />
 
         <main>{children}</main>
 
@@ -76,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto max-w-6xl px-5 py-14">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr]">
               <div className="max-w-xs">
-                <Logo className="h-11 w-auto" />
+                <Logo className="h-14 w-auto" />
                 <p className="mt-4 text-sm leading-relaxed text-paper/60">
                   Chosen with a farmer&rsquo;s eye. Formulated by a doctor. Proven by
                   science.
