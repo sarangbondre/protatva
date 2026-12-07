@@ -39,3 +39,15 @@ photography exists.
 
 Each file was centre-cropped to 4:3 — the aspect the tile renders — and resized
 to 1400 × 1050 at quality 82.
+
+## What to replace, in order
+
+When real product photography exists, swap these in this order. The reasoning
+for each is above; this is the short list to work from.
+
+1. `spirulina.jpg` — the only file whose subject is the wrong ingredient.
+2. `hemp-gold.jpg` and `provita.jpg` — honest ingredient shots, but not ours.
+3. Nothing else. The Golden Milk photographs are Protatva's own and stay.
+
+Match the existing treatment: centre-crop to 4:3, resize to 1400 × 1050,
+quality 82. Update the table above in the same commit.
