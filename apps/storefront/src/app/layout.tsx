@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Link from "next/link";
+import { ChannelIcon } from "@/components/ChannelIcon";
 import { SiteNav } from "@/components/SiteNav";
 import { Logo } from "@/components/Logo";
 import { BRAND, PRELAUNCH_TODO } from "@/lib/brand";
@@ -61,30 +62,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <div className="mt-3 flex flex-col gap-2.5">
                   <a
                     href={BRAND.phoneHref}
-                    className="text-paper/75 transition hover:text-amber"
+                    className="flex items-center gap-2.5 text-paper/75 transition hover:text-amber"
                   >
+                    <ChannelIcon channel="phone" className="h-4 w-4 shrink-0" />
                     {BRAND.phone}
                   </a>
                   <a
                     href={"mailto:" + BRAND.email}
-                    className="break-all text-paper/75 transition hover:text-amber"
+                    className="flex items-center gap-2.5 text-paper/75 transition hover:text-amber"
                   >
-                    {BRAND.email}
+                    <ChannelIcon channel="email" className="h-4 w-4 shrink-0" />
+                    <span className="break-all">{BRAND.email}</span>
                   </a>
                   <a
                     href={BRAND.whatsappHref}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="text-paper/75 transition hover:text-amber"
+                    className="flex items-center gap-2.5 text-paper/75 transition hover:text-amber"
                   >
+                    <ChannelIcon channel="whatsapp" className="h-4 w-4 shrink-0" />
                     WhatsApp us
                   </a>
                   <a
                     href={BRAND.instagram}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="text-paper/75 transition hover:text-amber"
+                    className="flex items-center gap-2.5 text-paper/75 transition hover:text-amber"
                   >
+                    <ChannelIcon channel="instagram" className="h-4 w-4 shrink-0" />
                     Instagram {BRAND.instagramHandle}
                   </a>
                 </div>

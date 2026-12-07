@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ChannelIcon } from "@/components/ChannelIcon";
 import { Reveal } from "@/components/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { BRAND } from "@/lib/brand";
@@ -11,6 +12,7 @@ export const metadata = {
 
 const CHANNELS = [
   {
+    icon: "whatsapp" as const,
     label: "WhatsApp",
     value: "Fastest. Ask anything about a product.",
     href: BRAND.whatsappHref,
@@ -18,6 +20,7 @@ const CHANNELS = [
     external: true,
   },
   {
+    icon: "phone" as const,
     label: "Phone",
     value: BRAND.phone,
     href: BRAND.phoneHref,
@@ -25,6 +28,7 @@ const CHANNELS = [
     external: false,
   },
   {
+    icon: "email" as const,
     label: "Email",
     value: BRAND.email,
     href: "mailto:" + BRAND.email,
@@ -63,7 +67,8 @@ export default function ContactPage() {
                   className="flex flex-wrap items-center justify-between gap-3 py-4"
                 >
                   <div>
-                    <dt className="text-xs uppercase tracking-[0.16em] text-gold">
+                    <dt className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-gold">
+                      <ChannelIcon channel={c.icon} className="h-4 w-4" />
                       {c.label}
                     </dt>
                     <dd className="mt-1 text-bark">{c.value}</dd>
@@ -132,9 +137,10 @@ export default function ContactPage() {
               href={BRAND.instagram}
               target="_blank"
               rel="noreferrer noopener"
-              className="mt-3 inline-block font-medium text-moss underline underline-offset-4"
+              className="mt-3 inline-flex items-center gap-2 font-medium text-moss transition hover:text-bark"
             >
-              {BRAND.instagramHandle}
+              <ChannelIcon channel="instagram" className="h-5 w-5" />
+              <span className="underline underline-offset-4">{BRAND.instagramHandle}</span>
             </a>
           </Reveal>
         </div>
